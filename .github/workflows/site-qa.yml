@@ -10,9 +10,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Credential hygiene and historical scan
+        run: |
+          node scripts/security/scan-secrets.mjs --self-test
+          node scripts/security/scan-secrets.mjs --history
       - name: Audit SEO, accessibility basics, internal links, and contact configuration
         run: node scripts/launch-audit.mjs
       - name: Install browser test runtime
