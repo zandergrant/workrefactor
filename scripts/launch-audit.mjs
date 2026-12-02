@@ -8,6 +8,16 @@ const files=[];
 function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name==='.git'||entry.name==='node_modules')continue;const p=path.join(dir,entry.name);if(entry.isDirectory())walk(p);else if(entry.name.endsWith('.html'))files.push(p);}}
 walk(root);
 const attr=(tag,name)=>tag.match(new RegExp('\\b'+name+'\\s*=\\s*["\\x27]([^"\\x27]*)["\\x27]','i'))?.[1]||'';
+const stylesheetHref = (html, name) => [...html.matchAll(/<link\b[^>]*>/gi)]
+  .map(([tag]) => attr(tag, 'href'))
+  .find(href => href.split('?')[0] === name);
+const footerLinks = html => [...(html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? '').matchAll(/<a\b[^>]*>/gi)]
+  .map(([tag]) => attr(tag, 'href')).join('\n');
+const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const expectedFont = [...homepage.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => attr(tag, 'href'))
+  .find(href => href.startsWith('https://fonts.googleapis.com/css2?'));
+const expectedStyles = stylesheetHref(homepage, '/styles.css');
+const expectedFooter = footerLinks(homepage);
 for(const file of files){
  const rel=path.relative(root,file).replaceAll('\\','/');
  const html=fs.readFileSync(file,'utf8');
@@ -17,6 +27,17 @@ for(const file of files){
  const robots=tags.find(x=>attr(x,'name').toLowerCase()==='robots');
  const noindex=/noindex/i.test(attr(robots||'','content'));
  const redirect=noindex && /http-equiv=["']refresh["']/i.test(head);
+ if(!redirect){
+  const font = [...head.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => attr(tag, 'href'))
+    .find(href => href.startsWith('https://fonts.googleapis.com/css2?'));
+  if(!expectedFont || font !== expectedFont)failures.push(rel+': inconsistent shared font request');
+  for(const asset of ['/styles.css', '/site-system.css', '/footer.css']){
+   const href = stylesheetHref(head, asset);
+   const expected = asset === '/styles.css' ? expectedStyles : stylesheetHref(homepage, asset);
+   if((href || asset !== '/styles.css') && (!expected || href !== expected))failures.push(rel+': inconsistent '+asset+' version');
+  }
+  if(!expectedFooter || footerLinks(html) !== expectedFooter)failures.push(rel+': inconsistent footer navigation');
+ }
  if(!/<html\b[^>]*\blang=["']en["']/i.test(html))failures.push(rel+': missing document language');
  if(!/<meta\s+charset=/i.test(head))failures.push(rel+': missing charset');
  if(!tags.some(x=>attr(x,'name').toLowerCase()==='viewport'))failures.push(rel+': missing viewport');
