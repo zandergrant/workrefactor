@@ -33,7 +33,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://howworkruns.com/og-image.png">
   <script defer src="site.js?v=21"></script>
-  <script defer src="spreadsheet-demo.js?v=5"></script>
 <link rel="stylesheet" href="/footer.css?v=2">  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"howworkruns","alternateName":"How Work Runs","url":"https://howworkruns.com/","logo":"https://howworkruns.com/favicon.svg","founder":{"@type":"Person","name":"Zander Grant"},"description":"Business systems and operations consulting, including process improvement, workflow automation and internal tools."}</script>
 <link rel="stylesheet" href="/site-system.css?v=10">
 <script defer src="/reveal.js?v=1"></script>
@@ -45,451 +44,66 @@
   <header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="howworkruns home"><span class="brand-name"><span class="brand-name-how">how</span><span class="brand-name-mid">work</span><span class="brand-name-runs">runs</span></span></a><nav class="desktop-nav" aria-label="Primary navigation"><a href="/#services">Services</a><a href="/#method">Method</a><a href="/resources/">Resources</a><a href="/contact/">Contact</a><a class="nav-cta" href="/contact/">Start a project</a></nav><details class="mobile-menu"><summary aria-label="Open menu">Menu</summary><nav class="mobile-menu-panel" aria-label="Mobile navigation"><a href="/#services">Services</a><a href="/#method">Method</a><a href="/resources/">Resources</a><a href="/contact/">Contact</a><a class="mobile-menu-cta" href="/contact/">Start a project</a></nav></details></div></header>
 
   <main id="main">
+  <section class="hero home-hero editorial-hero" aria-labelledby="hero-title">
+    <div class="container editorial-hero-inner">
+      <p class="editorial-kicker">Operations &amp; business systems consulting</p>
+      <h1 id="hero-title">Make your business <em>easier to run.</em></h1>
+      <p id="problem" class="editorial-intro">We help growing businesses improve the way work gets done, from the processes people follow to the systems they rely on every day.</p>
+      <div class="editorial-actions"><a class="button button-primary" href="/contact/">Work with us</a><a class="editorial-hero-link" href="#work">Explore our work <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
 
-    <!-- HERO -->
-    <section class="hero home-hero">
-      <div class="hero-glow hero-glow-one"></div>
-      <div class="hero-glow hero-glow-two"></div>
-      <div class="container hero-inner">
-        <p class="hero-seo-label">Business systems &amp; operations consulting</p>
-        <h1>Make your business <em>easier to run.</em></h1>
-        <p class="hero-copy">
-          As businesses grow, the processes that worked well for a small team can become difficult to manage. Information ends up spread across spreadsheets, email threads and different tools, and employees spend more time coordinating the work. We help businesses understand where these issues are occurring, improve how the work is managed and, where it makes sense, build tools using the systems they already have.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="contact/">Start a project</a>
-          <a class="button-link" href="#method">See how we work <span aria-hidden="true">↓</span></a>
-        </div>
-
-        <figure class="hero-system" aria-label="The animation illustrates a workflow with repeated steps and delays, followed by a review of the process, a change to the workflow and a shorter path to completion.">
-          <svg class="hero-system-drawing" viewBox="0 0 760 220" fill="none" aria-hidden="true" focusable="false">
-            <g class="hm-tracks">
-              <path d="M30 56H95L164 104M30 152H95L164 104M30 104H314M464 104H724"/>
-              <path d="M716 98l8 6-8 6"/>
-            </g>
-            <g class="hm-machine">
-              <rect class="hm-case" x="314" y="42" width="150" height="124" rx="12"/>
-              <path class="hm-case-detail" d="M314 66H464M329 54h13M348 54h7M327 153h18M351 153h9"/>
-              <circle class="hm-status" cx="448" cy="54" r="3"/>
-              <path class="hm-detour" d="M330 104H357V78H421V132H357V104H448"/>
-              <path class="hm-direct" d="M330 104H448"/>
-              <g class="hm-gate">
-                <path class="hm-gate-top" d="M390 76V96"/>
-                <path class="hm-gate-bottom" d="M390 112V132"/>
-              </g>
-              <g class="hm-inspection">
-                <rect x="365" y="69" width="50" height="70" rx="6"/>
-                <path d="M360 76v-12h12M408 64h12v12M360 132v12h12M408 144h12v-12"/>
-                <path class="hm-scan" d="M364 72H416"/>
-              </g>
-            </g>
-            <g class="hm-particles">
-              <rect class="hm-input" opacity="0" data-hm-input="0" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(295 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="1" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(268 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="2" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(241 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="3" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(214 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="4" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(187 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="5" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(160 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="6" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(133 104)"/>
-              <rect class="hm-input" opacity="0" data-hm-input="7" x="-10" y="-10" width="20" height="20" rx="3" transform="translate(106 104)"/>
-              <circle class="hm-output" data-hm-output="0" r="9" transform="translate(578 90)"/>
-              <circle class="hm-output" data-hm-output="1" r="9" transform="translate(612 90)"/>
-              <circle class="hm-output" data-hm-output="2" r="9" transform="translate(646 90)"/>
-              <circle class="hm-output" data-hm-output="3" r="9" transform="translate(680 90)"/>
-              <circle class="hm-output" data-hm-output="4" r="9" transform="translate(578 122)"/>
-              <circle class="hm-output" data-hm-output="5" r="9" transform="translate(612 122)"/>
-              <circle class="hm-output" data-hm-output="6" r="9" transform="translate(646 122)"/>
-              <circle class="hm-output" data-hm-output="7" r="9" transform="translate(680 122)"/>
-              <circle class="hm-slow-output" opacity="0" r="9" transform="translate(700 104)"/>
-            </g>
-            <path class="hm-flow-line" d="M164 104H314M464 104H700"/>
-          </svg>
-          <figcaption class="hero-system-caption">
-            <span class="hm-caption-jam" aria-hidden="true">Work gets held up when information has to move between disconnected systems.</span>
-            <span class="hm-caption-inspect" aria-hidden="true">We follow the work from the initial request to completion.</span>
-            <span class="hm-caption-repair" aria-hidden="true">We look for steps we can remove or simplify, then test the change.</span>
-            <span class="hm-caption-flow" aria-hidden="true">Requests can move forward without passing through unnecessary steps.</span>
-          </figcaption>
-          <div class="hero-system-controls" hidden>
-            <button class="hero-system-pause" type="button" aria-pressed="false">Pause animation</button>
-            <button class="hero-system-replay" type="button">Replay animation <span aria-hidden="true">↻</span></button>
-          </div>
-        </figure>
+  <section class="editorial-section services-section" id="services" aria-labelledby="services-title">
+    <div class="container editorial-layout">
+      <div class="editorial-heading"><p class="editorial-kicker">Services</p><h2 id="services-title">Where we can help</h2><p>We start with the work itself. Sometimes the answer is a change to a process; other times, it's a better way to use the systems you already have.</p></div>
+      <div class="editorial-list">
+        <article class="editorial-row"><span class="editorial-index" aria-hidden="true">01</span><div><h3>Operational assessment</h3><p>Understand where time and money are being lost, why it happens and which changes are worth making.</p></div></article>
+        <article class="editorial-row"><span class="editorial-index" aria-hidden="true">02</span><div><h3>Systems &amp; process improvement</h3><p>Clarify ownership, redesign handoffs, automate repetitive tasks or build an internal tool that fits the work.</p><a id="spreadsheet-app" href="/resources/guides/spreadsheet-to-app/">See how a spreadsheet can become an app <span aria-hidden="true">↗</span></a></div></article>
+        <article class="editorial-row"><span class="editorial-index" aria-hidden="true">03</span><div><h3>Ongoing operational partnership</h3><p>Work with us as your business evolves to evaluate how changes are working and decide what to improve next.</p></div></article>
+        <div class="editorial-list-end"><a href="/work-with-us/">Ways to work together <span aria-hidden="true">↗</span></a></div>
       </div>
-      <div class="hero-grid-pattern" aria-hidden="true"></div>
-    </section>
+    </div>
+  </section>
 
-
-    <!-- PROBLEM -->
-    <section class="section problem-section" id="problem" aria-labelledby="problem-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">The problem</p></div>
-          <div>
-            <h2 id="problem-title">As your team grows, small workarounds can start slowing everyone down.</h2>
-            <p class="section-lede">
-              Maybe the same customer details are entered three times, an approval takes a week, or nobody knows which report is correct. Those small frustrations add up as a business grows. These are the warning signs we look for.
-            </p>
-          </div>
-        </div>
-
-        <ul class="symptom-grid">
-          <li>Too many spreadsheets</li>
-          <li>Information copied between tools by hand</li>
-          <li>Repetitive reporting</li>
-          <li>Approvals buried in inboxes</li>
-          <li>Processes that live in one person’s memory</li>
-          <li>Disconnected systems</li>
-          <li>Unclear ownership</li>
-          <li>Poor visibility into work</li>
-          <li>Workflows that break as volume grows</li>
-          <li>New software added without fixing the process</li>
-        </ul>
-
-
-
-        <figure class="before-after" aria-label="Workflow before and after">
-          <div class="ba-column ba-before">
-            <p class="ba-label">Before</p>
-            <ol class="ba-steps">
-              <li>Request arrives by email</li>
-              <li>Details retyped into a spreadsheet</li>
-              <li>Someone chases the owner in chat</li>
-              <li>Data re-entered into the CRM</li>
-              <li>Status report rebuilt by hand each week</li>
-            </ol>
-          </div>
-          <div class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48"><path d="M8 24h30M28 14l10 10-10 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="ba-column ba-after">
-            <p class="ba-label">After</p>
-            <ol class="ba-steps">
-              <li>Request submitted through one intake form</li>
-              <li>Information validated once</li>
-              <li>Owner assigned automatically</li>
-              <li>CRM record created and status tracked</li>
-              <li>Report generated from the same data</li>
-            </ol>
-          </div>
-        </figure>
+  <section class="editorial-section editorial-tint selected-work-section" id="work" aria-labelledby="work-title">
+    <div class="container editorial-layout">
+      <div class="editorial-heading"><p class="editorial-kicker">Selected work</p><h2 id="work-title">Operations in practice.</h2><p>Examples from our founder's prior in-house roles, with confidential details omitted. These are not How Work Runs client engagements.</p></div>
+      <div class="editorial-list">
+        <a class="editorial-case" href="/work/operations-hub/"><div><span class="editorial-meta">Internal systems</span><h3>Bringing operational readiness into one view</h3><p>A shared application for reviewing staffing, training, milestones and risks.</p></div><span class="editorial-arrow" aria-hidden="true">↗</span></a>
+        <a class="editorial-case" href="/work/global-event-operations/"><div><span class="editorial-meta">Delivery operations</span><h3>Making complex schedules easier to manage</h3><p>Tools and a process for reviewing assignments and changes across a distributed team.</p></div><span class="editorial-arrow" aria-hidden="true">↗</span></a>
+        <a class="editorial-case" href="/work/support-operations/"><div><span class="editorial-meta">Business performance</span><h3>Understanding the drivers of support costs</h3><p>Analysis to inform decisions about staffing, self-service and process improvement.</p></div><span class="editorial-arrow" aria-hidden="true">↗</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SERVICES -->
-    <section class="section services-section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">Services</p></div>
-          <div>
-            <h2 id="services-title">Where we can help</h2>
-            <p class="section-lede">
-              We usually start by looking at a few examples of the work, including where people spend their time and how decisions are made. Depending on what we find, the solution might be a change to the process itself, a better use of existing software or a tool built for a specific task.
-            </p>
-          </div>
-        </div>
+  <section class="editorial-section method-section" id="method" aria-labelledby="method-title">
+    <div class="container editorial-layout">
+      <div class="editorial-heading"><p class="editorial-kicker">Our approach</p><h2 id="method-title">Start with how the work actually happens.</h2></div>
+      <div class="editorial-prose"><p>We talk to the people doing the work, review recent examples with them and look at the available data. That helps us understand why a process is taking more effort than it should.</p><p>From there, we agree on a change worth testing and see how it works in practice. We don't assume every problem needs new software.</p></div>
+    </div>
+  </section>
 
-        <div class="service-list">
-          <div class="service-row"><span class="service-number">01</span><h3>Operational Assessment</h3><p>Review recent examples of the work alongside available data to understand where time or money is being lost and which changes are worth testing.</p></div>
-          <div class="service-row"><span class="service-number">02</span><h3>Systems &amp; Process Improvement</h3><p>Redesign handoffs, clarify ownership, connect existing tools or build a focused internal application when the work calls for it.</p></div>
-          <div class="service-row"><span class="service-number">03</span><h3>Ongoing Operational Partnership</h3><p>Check how the changes are working with the team, identify any problems that remain and agree on what to address next.</p></div>
-        </div>
-        <div class="services-next-step">
-          <p>If you're unsure where to start, tell us about one process that takes more effort than it should.</p>
-          <div class="services-next-step-links"><a class="button button-primary" href="/contact/">Discuss a problem</a><a class="button-link" href="/work-with-us/">See ways to work together <span aria-hidden="true">→</span></a></div>
-        </div>
-
+  <section class="editorial-section editorial-tint friction-section" id="guides" aria-labelledby="guides-title">
+    <div class="container editorial-layout">
+      <div class="editorial-heading"><p class="editorial-kicker">Resources</p><h2 id="guides-title">For teams improving how they work.</h2><p>Guides, worksheets and examples you can use with your team.</p><a href="/resources/">Explore all resources <span aria-hidden="true">↗</span></a></div>
+      <div class="editorial-guide-list">
+        <a href="/friction-atlas/">The Operational Friction Atlas <span aria-hidden="true">↗</span></a>
+        <a href="/business-systems/">Business systems <span aria-hidden="true">↗</span></a>
+        <a href="/workflow-automation/">Workflow automation <span aria-hidden="true">↗</span></a>
+        <a href="/business-process-automation/">Business process automation <span aria-hidden="true">↗</span></a>
+        <a href="/ai-for-operations/">AI for operations <span aria-hidden="true">↗</span></a>
+        <a href="/internal-tools/">Internal tools <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- PRACTICAL EXAMPLE -->
-    <section class="section request-story" id="spreadsheet-app" aria-labelledby="request-story-title">
-      <div class="container">
-        <div class="section-heading request-story-intro">
-          <p class="eyebrow">Example: request management</p>
-          <h2 id="request-story-title">Turn a shared spreadsheet into a useful web app.</h2>
-          <p class="section-lede">We often build a simple interface around a system a team already knows how to use. In this example, requests from several sources come into one spreadsheet, and a small web app gives the team an easier way to review and update them without asking everyone to work differently.</p>
-        </div>
-        <figure class="request-walkthrough" data-step="8" aria-labelledby="request-story-title" aria-describedby="request-walkthrough-caption">
-          <div class="rw-toolbar">
-            <div class="rw-chapter"><span data-rw-chapter>One shared source of data</span><span class="rw-progress" aria-hidden="true"><i></i></span></div>
-            <p class="rw-narration" aria-live="polite" data-rw-narration>Your team can work in either view, using the same underlying data.</p>
-            
-          </div>
-          
-          <div class="rw-grid">
-            <div class="rw-panel rw-source">
-              <h3>Requests arriving from different places</h3>
-              <div class="rw-volume"><strong>128</strong><span>requests from forms, emails and surveys</span></div>
-              <div class="rw-ticket-cloud" aria-hidden="true"><span class="rw-ticket" data-ticket="0">Form #104</span><span class="rw-ticket" data-ticket="1">Email #105</span><span class="rw-ticket" data-ticket="2">Survey #106</span><span class="rw-ticket" data-ticket="3">Form #107</span><span class="rw-ticket" data-ticket="4">Email #108</span><span class="rw-ticket" data-ticket="5">Survey #109</span><span class="rw-ticket" data-ticket="6">Form #110</span><span class="rw-ticket" data-ticket="7">Email #111</span><span class="rw-ticket" data-ticket="8">Survey #112</span><span class="rw-ticket" data-ticket="9">Form #113</span><span class="rw-ticket" data-ticket="10">Email #114</span><span class="rw-ticket" data-ticket="11">Survey #115</span><span class="rw-ticket" data-ticket="12">Form #116</span><span class="rw-ticket" data-ticket="13">Email #117</span><span class="rw-ticket" data-ticket="14">Survey #118</span><span class="rw-ticket" data-ticket="15">Form #119</span><span class="rw-ticket" data-ticket="16">Email #120</span><span class="rw-ticket" data-ticket="17">Survey #121</span></div>
-              <p class="rw-panel-note">Requests arrive through several channels in different formats, making it difficult to review them together.</p>
-            </div>
-            <div class="rw-connector" aria-hidden="true"><svg viewBox="0 0 38 100"><path d="M3 15C15 15 13 50 30 50M3 85C15 85 13 50 30 50M3 50H33M26 43L33 50L26 57"/></svg></div>
-            <div class="rw-panel rw-sheet">
-              <div class="rw-panel-heading"><h3>One shared spreadsheet</h3><span>128 rows</span></div>
-              <p class="rw-panel-note">New requests enter one shared sheet, where the team can review them without switching between sources.</p>
-              <div class="rw-table-wrap">
-                <table class="rw-table" aria-label="Sample shared request spreadsheet">
-                  <thead><tr><th scope="col">ID</th><th scope="col">Request</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
-                  <tbody>
-                    <tr data-rw-row="104"><th scope="row">#104</th><td data-rw-title="104">Site visit</td><td>Alex</td><td data-rw-sheet-status>Complete</td></tr>
-                    <tr data-rw-row="108"><th scope="row">#108</th><td data-rw-title="108">New client setup</td><td data-rw-sheet-owner>Maya</td><td>New</td></tr>
-                    <tr data-rw-row="112"><th scope="row">#112</th><td data-rw-title="112">Survey follow-up</td><td data-rw-sam>Sam</td><td data-rw-done>Complete</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <div class="rw-script"><span aria-hidden="true">{ }</span><div><strong>Automatic Apps Script</strong><p data-rw-script>The script organizes new requests as they arrive.</p></div><i aria-hidden="true">✓</i></div>
-              <p class="rw-panel-note rw-sheet-foot">The team can still work directly in the sheet whenever that is more convenient.</p>
-            </div>
-            <div class="rw-connector" aria-hidden="true"><span>→</span></div>
-            <div class="rw-panel rw-app">
-              <h3>A simple, useful web app</h3>
-              <div class="rw-app-window">
-                <div class="rw-app-heading">
-                  <div class="rw-app-brand">
-                    <span class="rw-app-brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.8"/></svg></span>
-                    <strong>Request desk</strong>
-                  </div>
-                  <span class="rw-app-count">128 requests</span>
-                </div>
-                <div class="rw-app-body">
-                  <div class="rw-app-intro">
-                    <div><strong>Overview</strong><span>Request status and ownership</span></div>
-                    <span class="rw-app-view-label">Team view</span>
-                  </div>
-                  <div class="rw-app-stats" aria-label="Request status summary">
-                    <div class="rw-app-stat rw-app-stat-new"><span class="rw-app-stat-label">New</span><strong>24</strong></div>
-                    <div class="rw-app-stat rw-app-stat-assigned"><span class="rw-app-stat-label">Assigned</span><strong data-rw-assigned>81</strong></div>
-                    <div class="rw-app-stat rw-app-stat-complete"><span class="rw-app-stat-label">Complete</span><strong data-rw-complete>23</strong></div>
-                  </div>
-                  <div class="rw-app-distribution" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="rw-app-list-heading"><strong>Requests</strong><span>3 shown of 128</span></div>
-                  <div class="rw-app-list">
-                    <article class="rw-app-request" data-rw-card="104">
-                      <div class="rw-app-request-info"><span class="rw-request-id">#104</span><h4>Site visit</h4><div class="rw-app-request-meta"><span>Facilities</span><span class="rw-owner">Alex</span></div></div>
-                      <span class="rw-app-state" data-rw-state="complete"><span data-rw-app-status>Complete</span><svg class="rw-cursor" viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2V23L8 17L12 26L16 24L12 15H21Z"/></svg></span>
-                    </article>
-                    <article class="rw-app-request" data-rw-card="108">
-                      <div class="rw-app-request-info"><span class="rw-request-id">#108</span><h4>New client setup</h4><div class="rw-app-request-meta"><span>Client delivery</span><span class="rw-owner" data-rw-app-owner>Maya</span></div></div>
-                      <span class="rw-app-state" data-rw-state="new">New</span>
-                    </article>
-                    <article class="rw-app-request">
-                      <div class="rw-app-request-info"><span class="rw-request-id">#112</span><h4>Survey follow-up</h4><div class="rw-app-request-meta"><span>Customer insights</span><span class="rw-owner">Sam</span></div></div>
-                      <span class="rw-app-state" data-rw-state="complete">Complete</span>
-                    </article>
-                  </div>
-                </div>
-              </div>
-              <p class="rw-panel-note rw-app-foot">The web view brings forward the information and actions the team needs most often.</p>
-            </div>
-          </div>
-          <div class="rw-sync"><span aria-hidden="true">⇄</span><p data-rw-sync>Both views use the same shared records, so an update made in either place appears in the other.</p></div>
-          <div class="rw-playback"><div class="rw-controls" data-rw-controls hidden><button type="button" data-rw-replay>Watch the walkthrough</button><button type="button" data-rw-pause hidden>Pause</button></div></div>
-          <figcaption id="request-walkthrough-caption">Illustrative workflow with 128 sample requests; three rows shown. The spreadsheet remains the shared source of data.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- SELECTED WORK: examples from the founder's professional experience -->
-    <section class="section selected-work-section" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">Selected work</p></div>
-          <div>
-            <h2 id="work-title">Examples from my work in operations.</h2>
-            <p class="section-lede">
-              These examples are drawn from prior in-house roles. I've kept the details general to respect confidentiality. The examples describe work I did in those roles, not How Work Runs client engagements.
-            </p>
-          </div>
-        </div>
-
-        <div class="work-list">
-          <article class="work-entry">
-            <div class="work-entry-heading">
-              <svg class="work-illustration" viewBox="0 0 140 62" aria-hidden="true" focusable="false"><path d="M12 17h38M12 31h28M12 45h34" class="wi-light"/><path d="M65 17l4 4 8-9M65 31l4 4 8-9M65 45l4 4 8-9" class="wi-line"/><path d="M91 8v43" class="wi-light"/><path d="M103 39V28M114 39V18M125 39V11" class="wi-line"/></svg>
-              <h3>Making operational readiness easier to assess</h3>
-            </div>
-            <div class="work-entry-body">
-              <dl class="work-detail">
-                <div>
-                  <dt>Before</dt>
-                  <dd>Staffing, training, deadlines and capacity all lived in different places. Getting a reliable answer about launch readiness meant collecting updates from several teams and checking them by hand.</dd>
-                </div>
-                <div>
-                  <dt>My part</dt>
-                  <dd>Using the systems already in place, I built a secure internal web application that brought information from different teams, reporting tools and training systems into one shared view. Automated data pulls and accuracy checks kept it current, while teams could continue making updates through familiar workflows. No separate software subscription or lengthy implementation was needed.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="work-result">
-              <p class="work-result-label">After</p>
-              <p class="work-result-lead">Teams could review staffing, training, milestones and risks in one place.</p>
-              <p class="work-result-note">Missing information was easier to spot before readiness discussions, and teams could work from the same updates.</p>
-            </div>
-          <a class="hwr-work-link" href="/work/operations-hub/">Read how the operations hub worked <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="work-entry">
-            <div class="work-entry-heading">
-              <svg class="work-illustration" viewBox="0 0 140 62" aria-hidden="true" focusable="false"><rect x="12" y="10" width="52" height="42" rx="3" class="wi-line"/><path d="M12 22h52M25 5v11M51 5v11M24 33h8M43 33h8M24 43h8" class="wi-light"/><path d="M79 25h43l-7-7M122 25l-7 7M122 42H79l7-7M79 42l7 7" class="wi-line"/></svg>
-              <h3>Making complex delivery schedules easier to manage</h3>
-            </div>
-            <div class="work-entry-body">
-              <dl class="work-detail">
-                <div>
-                  <dt>Before</dt>
-                  <dd>A distributed delivery operation needed a reliable way to understand upcoming work, assignments and changes without piecing together separate plans and calendars.</dd>
-                </div>
-                <div>
-                  <dt>My part</dt>
-                  <dd>I built tools and designed a process for reviewing delivery schedules and assignments, including checks that reduced the need to reconcile separate plans by hand.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="work-result">
-              <p class="work-result-label">After</p>
-              <p class="work-result-lead">Teams could review schedules and assignments from a more consistent view of planned work.</p>
-              <p class="work-result-note">When assignments or plans changed, teams spent less effort coordinating the same updates across tools.</p>
-            </div>
-          <a class="hwr-work-link" href="/work/global-event-operations/">Read how the scheduling system worked <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="work-entry">
-            <div class="work-entry-heading">
-              <svg class="work-illustration" viewBox="0 0 140 62" aria-hidden="true" focusable="false"><path d="M14 9v43h113" class="wi-light"/><path d="M24 17l24 5 23 10 24 5 25 9" class="wi-line"/><path d="M110 44l10 2-5-9" class="wi-line"/><path d="M24 34v10M48 39v5M71 41v3" class="wi-light"/></svg>
-              <h3>Understanding the drivers behind support costs</h3>
-            </div>
-            <div class="work-entry-body">
-              <dl class="work-detail">
-                <div>
-                  <dt>Before</dt>
-                  <dd>Ticket volume showed how busy the team was, but not which kinds of demand and work were driving its costs.</dd>
-                </div>
-                <div>
-                  <dt>My part</dt>
-                  <dd>In a support leadership role, I partnered with analytics colleagues to break down the drivers of demand and cost. We used that view to evaluate staffing, self-service, process improvements and automation.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="work-result">
-              <p class="work-result-label">After</p>
-              <p class="work-result-lead">The analysis helped the team compare staffing, self-service and process changes against the sources of support demand.</p>
-              <p class="work-result-note">The broader improvement effort reduced operating costs while keeping service quality in consideration.</p>
-            </div>
-          <a class="hwr-work-link" href="/work/support-operations/">Read the support operations example <span aria-hidden="true">→</span></a>
-          </article>
-
-          <article class="work-entry">
-            <div class="work-entry-heading">
-              <svg class="work-illustration" viewBox="0 0 140 62" aria-hidden="true" focusable="false"><path d="M12 15h22M12 30h22M12 45h22M44 15l16 15-16 15M60 30h25M85 18v24" class="wi-light"/><path d="M91 15h31M91 30h21M91 45h26" class="wi-line"/><path d="M117 28l4 4 8-9" class="wi-line"/></svg>
-              <h3>Reducing repeat support work</h3>
-            </div>
-            <div class="work-entry-body">
-              <dl class="work-detail">
-                <div>
-                  <dt>Before</dt>
-                  <dd>Recurring customer questions created repeat work. Aggregate counts showed demand, but not what was causing it.</dd>
-                </div>
-                <div>
-                  <dt>My part</dt>
-                  <dd>I reviewed recurring request patterns, improved how they were categorized and worked with colleagues to simplify guidance, handoffs and escalation paths.</dd>
-                </div>
-              </dl>
-            </div>
-            <div class="work-result">
-              <p class="work-result-label">After</p>
-              <p class="work-result-lead">The team could group recurring questions by what was causing them.</p>
-              <p class="work-result-note">Those patterns helped the team decide which guidance, handoffs and escalation paths to address first.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- METHOD -->
-    <section class="section method-section" id="method" aria-labelledby="method-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">How we work</p></div>
-          <div>
-            <h2 id="method-title">How we approach an operational problem</h2>
-            <p class="section-lede">
-              We talk to the people doing the work and look at recent examples with them. That helps us understand where the documented process differs from what actually happens.
-            </p>
-          </div>
-        </div>
-
-        <div class="method-overview">
-          <div class="method-step"><h3>Understand the current process</h3><p>Follow a request through the process, including exceptions, and review whatever data is available on time, volume and cost.</p></div>
-          <div class="method-step"><h3>Identify the cause</h3><p>Work out which steps or decisions account for the delays or repeated work, then discuss the options with the team.</p></div>
-          <div class="method-step"><h3>Test and improve</h3><p>Agree on a change to test, check what happens in day-to-day use and decide with the team whether to keep it or adjust it.</p></div>
-        </div>
-        <p class="method-note">We're particularly interested in the changes that make the day-to-day work easier without creating more for the team to maintain. In some cases, that's as simple as agreeing on who owns a decision or removing a step that no longer serves a purpose.</p>
-      </div>
-    </section>
-
-
-    <!-- GUIDES -->
-    <section class="section friction-section" id="guides" aria-labelledby="guides-title">
-      <div class="container">
-        <div class="section-heading">
-          <div><p class="eyebrow">Guides</p></div>
-          <div>
-            <h2 id="guides-title">Guides to improving how work gets done</h2>
-            <p class="section-lede">
-              These guides cover common problems, including approvals that get stuck, repeated data entry and spreadsheets that have become difficult to manage. Each explains what to look for and what you could try.
-            </p>
-          </div>
-        </div>
-
-        <div class="friction-grid guide-grid">
-          <a class="friction-card guide-featured" href="friction-atlas/">
-            <span>Featured field guide · 10 visual examples</span>
-            <h3>The Operational Friction Atlas</h3>
-            <p>Ten recognizable problems, from entering the same information three times to chasing approvals. See what the work looks like today and one change worth testing.</p>
-          </a>
-          <a class="friction-card" href="business-systems/">
-            <span>Main guide</span>
-            <h3>Business Systems</h3>
-            <p>When work depends on scattered spreadsheets and rules that live in people's heads, this guide shows how to make the essentials easier to find, follow and improve.</p>
-          </a>
-          <a class="friction-card" href="workflow-automation/">
-            <span>Guide</span>
-            <h3>Workflow Automation</h3>
-            <p>Which repetitive tasks are worth automating, what the time savings might be and what to check before building anything.</p>
-          </a>
-          <a class="friction-card" href="business-process-automation/">
-            <span>Guide</span>
-            <h3>Business Process Automation</h3>
-            <p>Follow a request across teams and tools, then see how to reduce retyping, waiting and avoidable approvals.</p>
-          </a>
-          <a class="friction-card" href="ai-for-operations/">
-            <span>Guide</span>
-            <h3>AI for Operations</h3>
-            <p>Where AI can be useful for everyday operations, such as sorting requests or finding information, and where a person still needs to review the result.</p>
-          </a>
-          <a class="friction-card" href="internal-tools/">
-            <span>Guide</span>
-            <h3>Internal Tools</h3>
-            <p>When a shared spreadsheet does the job, when connecting two tools makes sense and when a small web app would be easier for your team.</p>
-          </a>
-        </div>
-        <p class="resources-home-link"><a href="resources/">Get the free templates, worksheets and ROI calculator →</a></p>
-        
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="final-cta" aria-labelledby="cta-title">
-      <div class="final-cta-glow"></div>
-      <div class="container final-cta-grid">
-        <div><h2 id="cta-title">What’s slowing your team down?</h2></div>
-        <div class="final-cta-copy">
-          <p>Share a recent example of work that's harder than it should be. A few sentences are enough to get started.</p>
-          <a class="button button-primary" href="contact/">Start a project</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
+  <section class="editorial-section editorial-close" aria-labelledby="cta-title">
+    <div class="container editorial-layout">
+      <div class="editorial-heading"><h2 id="cta-title">What could work better?</h2></div>
+      <div class="editorial-prose"><p>Tell us about a process that's taking more effort than it should. A few sentences are enough to start a conversation.</p><a class="button button-primary" href="/contact/">Start a conversation</a></div>
+    </div>
+  </section>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-grid">

@@ -80,16 +80,14 @@ for (const width of viewportWidths) {
     if (result.primary) check(result.primary === 'rgb(255, 255, 255)', `${width}px ${path}: banner button not white (${result.primary})`);
 
     if (path === '/') {
-      const narrative = await page.evaluate(() => {
-        const classes = [...document.querySelectorAll('main > section')].map(el => el.className);
-        const example = document.querySelector('.request-story');
-        return { classes, hasExampleLabel:example?.querySelector('.request-story-intro .eyebrow')?.textContent.trim()==='A practical example',
-          animation:!!example?.querySelector('.request-walkthrough'),
-          sections:[...document.querySelectorAll('main > section')].map(el=>el.getAttribute('id') || el.className) };
-      });
-      const sequence = ['home-hero','problem-section','services-section','request-story','selected-work-section','method-section','friction-section','final-cta'];
-      check(sequence.every((name,i)=>narrative.classes[i]?.includes(name)), `${width}px homepage: narrative sections out of order`);
-      check(narrative.hasExampleLabel && narrative.animation, `${width}px homepage: example introduction or animation missing`);
+      const narrative = await page.evaluate(() => ({
+        sections:[...document.querySelectorAll('main > section')].map(el=>el.id || el.className),
+        demos:document.querySelectorAll('main .hero-system, main .request-walkthrough').length,
+        caseLinks:document.querySelectorAll('#work .editorial-case').length,
+        guideLinks:document.querySelectorAll('#guides .editorial-guide-list a').length
+      }));
+      check(narrative.sections.length===6 && narrative.sections.slice(1,5).join(',')==='services,work,method,guides', `${width}px homepage: incorrect editorial section order`);
+      check(narrative.demos===0 && narrative.caseLinks===3 && narrative.guideLinks===6, `${width}px homepage: unexpected demos or missing links`);
     }
     if (path === '/' || path === '/resources/' || path === '/contact/') {
       const headerState = await page.evaluate(() => {
@@ -122,40 +120,15 @@ for (const width of viewportWidths) {
       check(audit.disclaimers,`${width}px merchant audit: missing independence/approval disclosures`);
       check(audit.overflow<=1,`${width}px merchant audit: horizontal overflow ${audit.overflow}px`);
     }
-    if (path === '/' && width === 1440) {
-      const visual = await page.evaluate(() => {
-        const hero = document.querySelector('.home-hero');
-        const inner = hero?.querySelector('.hero-inner');
-        const headline = hero?.querySelector('h1');
-        const animation = hero?.querySelector('.hero-system');
-        const section = document.querySelector('.selected-work-section .section-heading');
-        const eyebrow = section?.querySelector('.eyebrow');
-        const title = section?.querySelector('h2');
-        if (!hero || !inner || !headline || !animation || !section || !eyebrow || !title) return null;
-        const rect = el => el.getBoundingClientRect();
-        const center = el => rect(el).left + rect(el).width / 2;
-        return {
-          heroHeight: rect(hero).height,
-          viewportHeight: window.innerHeight,
-          headlineAnimationCenterDelta: Math.abs(center(headline) - center(animation)),
-          labelTitleLeftDelta: Math.abs(rect(eyebrow).left - rect(title).left),
-          labelFontSize: parseFloat(getComputedStyle(eyebrow).fontSize),
-          labelAboveTitle: rect(eyebrow).bottom < rect(title).top,
-          animationVisible: rect(animation).width > 300 && rect(animation).height > 80,
-          heroCentered: getComputedStyle(inner).textAlign === 'center'
-        };
+    if (path === '/') {
+      const visual=await page.evaluate(()=>{
+        const hero=document.querySelector('.editorial-hero');
+        const heading=hero.querySelector('h1');
+        const rect=hero.getBoundingClientRect();
+        return {height:rect.height,background:getComputedStyle(hero).backgroundImage,align:getComputedStyle(heading).textAlign,headlineWidth:heading.getBoundingClientRect().width};
       });
-      check(!!visual, 'Homepage composition elements missing');
-      if (visual) {
-        console.log('Homepage visual composition: ' + JSON.stringify(visual));
-        check(visual.heroHeight <= visual.viewportHeight * 1.15, 'Homepage hero extends too far below the fold');
-        check(visual.headlineAnimationCenterDelta <= 35, 'Hero headline and animation are not centered together');
-        check(visual.heroCentered, 'Hero text is not centered');
-        check(visual.labelTitleLeftDelta <= 8, 'Selected work label is misaligned with title');
-        check(visual.labelFontSize >= 15, 'Selected work label is too small');
-        check(visual.labelAboveTitle, 'Selected work label should appear above title');
-        check(visual.animationVisible, 'Homepage hero animation is missing or too small');
-      }
+      check(visual.background==='none' && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: editorial hero composition incorrect`);
+      check(visual.height<=850, `${width}px homepage: hero unnecessarily tall`);
     }
 
     if (['/contact/','/resources/','/workflow-automation-consulting/','/business-systems/'].includes(path)) {
@@ -169,46 +142,19 @@ for (const width of viewportWidths) {
       });
       check(!!hero && hero.headingVisible, `${width}px ${path}: interior banner or heading missing`);
       if (hero) {
-        const min=width===390?540:width===768?640:814;
-        check(hero.height>=min-2, `${width}px ${path}: banner height below shared minimum (${hero.height})`);
-        check(hero.background.includes('radial-gradient'), `${width}px ${path}: shared atmospheric lighting missing`);
+        check(hero.height>180 && (width<768 || hero.height<814), `${width}px ${path}: interior banner height is not content-led (${hero.height})`);
+        check(hero.background==='none', `${width}px ${path}: interior banner should be flat navy`);
       }
     }
     if (path === '/') {
       const conversion=await page.evaluate(()=>({
-        primary:document.querySelector('.services-next-step-links a.button-primary')?.getAttribute('href'),
-        secondary:document.querySelector('.services-next-step-links a.button-link')?.getAttribute('href'),
-        end:document.querySelector('.final-cta a.button-primary')?.getAttribute('href')
+        primary:document.querySelector('.editorial-hero .button-primary')?.getAttribute('href'),
+        secondary:document.querySelector('.editorial-list-end a')?.getAttribute('href'),
+        end:document.querySelector('.editorial-close a.button-primary')?.getAttribute('href'),
+        grid:getComputedStyle(document.querySelector('.editorial-layout')).gridTemplateColumns.split(' ').length
       }));
-      check(conversion.primary==='/contact/' && conversion.secondary==='/work-with-us/' && conversion.end==='contact/',
-        `${width}px homepage: conversion path links missing or changed`);
-    }
-    if (path === '/' || path === '/contact/') {
-      const layout = await page.evaluate(() => {
-        const rect = el => el.getBoundingClientRect();
-        const label = document.querySelector(pathname() === '/' ? '.selected-work-section .eyebrow' : '.project-sidebar .eyebrow');
-        function pathname() { return location.pathname; }
-        const services = [...document.querySelectorAll('.services-section .service-row')];
-        const guides = [...document.querySelectorAll('#guides .guide-grid > .friction-card')];
-        return {
-          labelSize: label ? parseFloat(getComputedStyle(label).fontSize) : null,
-          serviceRows: services.map(el => Math.round(el.offsetTop)),
-          guideRows: guides.map(el => Math.round(el.offsetTop)),
-          serviceWidths: services.map(el => Math.round(rect(el).width)),
-          guideWidths: guides.map(el => Math.round(rect(el).width))
-        };
-      });
-      check(layout.labelSize >= (width === 390 ? 15 : 16), `${width}px ${path}: section label is too small (${layout.labelSize})`);
-      if (path === '/' && width === 1440) {
-        check(layout.serviceRows.length === 3 && new Set(layout.serviceRows).size === 1, 'Desktop services must share one row: ' + JSON.stringify(layout.serviceRows));
-        check(layout.guideRows.length === 6 && new Set(layout.guideRows).size === 2 && layout.guideRows[0] === layout.guideRows[2] && layout.guideRows[3] === layout.guideRows[5], 'Desktop guides must form two rows of three: ' + JSON.stringify(layout.guideRows));
-        check(Math.max(...layout.serviceWidths) - Math.min(...layout.serviceWidths) <= 2, 'Service widths are uneven');
-        check(Math.max(...layout.guideWidths) - Math.min(...layout.guideWidths) <= 2, 'Guide widths are uneven');
-      }
-      if (path === '/' && width === 390) {
-        check(layout.serviceRows.length === 3 && new Set(layout.serviceRows).size === 3, 'Mobile services must stack');
-        check(layout.guideRows.length === 6 && new Set(layout.guideRows).size === 6, 'Mobile guides must stack');
-      }
+      check(conversion.primary==='/contact/' && conversion.secondary==='/work-with-us/' && conversion.end==='/contact/', `${width}px homepage: conversion path links missing`);
+      check(conversion.grid===(width<=740?1:2), `${width}px homepage: editorial grid does not adapt`);
     }
 
     if (path === '/contact/') {
@@ -243,19 +189,9 @@ for (const width of viewportWidths) {
         check(await menu.evaluate(el => el.open), 'Mobile menu did not open');
         await menu.locator('summary').click();
       }
-      const step = page.locator('.method-step').first();
-      if (await step.count()) {
-        await step.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(850);
-        const reveal = await step.evaluate(el => ({
-          present: el.classList.contains('hwr-reveal-pending'),
-          visible: el.classList.contains('hwr-reveal-visible'),
-          opacity: getComputedStyle(el).opacity
-        }));
-        console.log('Method-step reveal: ' + JSON.stringify(reveal));
-        check(reveal.present && reveal.visible, 'Homepage method-step reveal did not run');
-        check(Number(reveal.opacity) > 0.98, 'Homepage method-step remains transparent');
-      }
+      const prose=page.locator('#method .editorial-prose');
+      await prose.scrollIntoViewIfNeeded();
+      check(await prose.evaluate(el=>Number(getComputedStyle(el).opacity)>0.98),'Homepage content must remain visible without motion');
     }
     await page.close();
   }
