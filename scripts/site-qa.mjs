@@ -125,9 +125,9 @@ for (const width of viewportWidths) {
         const hero=document.querySelector('.editorial-hero');
         const heading=hero.querySelector('h1');
         const rect=hero.getBoundingClientRect();
-        return {height:rect.height,background:getComputedStyle(hero).backgroundImage,align:getComputedStyle(heading).textAlign,headlineWidth:heading.getBoundingClientRect().width};
+        return {height:rect.height,background:getComputedStyle(hero).backgroundImage,grain:getComputedStyle(hero,'::before').backgroundImage,grainOpacity:getComputedStyle(hero,'::before').opacity,align:getComputedStyle(heading).textAlign,headlineWidth:heading.getBoundingClientRect().width};
       });
-      check(visual.background==='none' && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: editorial hero composition incorrect`);
+      check(visual.background.includes('radial-gradient') && visual.grain.includes('data:image/svg+xml') && Number(visual.grainOpacity)>0 && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: editorial hero composition incorrect`);
       check(visual.height<=850, `${width}px homepage: hero unnecessarily tall`);
     }
 
