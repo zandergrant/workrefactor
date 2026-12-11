@@ -72,6 +72,8 @@ for (const width of viewportWidths) {
           `${width}px ${path}: navigation destinations differ`);
       }
     }
+    const decorativeArrows = await page.evaluate(() => [...document.querySelectorAll('a, button')].filter(el => /[↗→➜➝➔➡↪←⟶↓↑⇢➞]\s*$/u.test(el.textContent.trim()) && el.textContent.trim().length > 1).map(el => el.textContent.trim()));
+    check(decorativeArrows.length===0, `${width}px ${path}: decorative arrows in links/buttons: ${decorativeArrows.join(', ')}`);
     const overflow = result.scroll - result.viewport;
     console.log(`${width}px ${path} | H1 ${result.h1} | overflow ${overflow}px | bannerButton ${result.primary || 'n/a'}`);
     check(result.css, `${width}px ${path}: shared CSS not loaded`);

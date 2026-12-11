@@ -672,14 +672,13 @@ body.home-page main .editorial-heading h2{font-size:clamp(36px,4.3vw,55px)!impor
 body.home-page main .editorial-heading p:not(.editorial-kicker),body.home-page main .editorial-prose p{font-size:17px;line-height:1.65;color:var(--hwr-editorial-text);margin:0 0 20px;max-width:48ch}
 body.home-page main .editorial-list{border-top:1px solid var(--hwr-editorial-rule)}
 body.home-page main :is(.editorial-row,.editorial-case){display:grid;grid-template-columns:34px minmax(0,1fr);gap:18px;padding:25px 0;border-bottom:1px solid var(--hwr-editorial-rule);align-items:start}
-body.home-page main .editorial-case{grid-template-columns:minmax(0,1fr) 28px;color:var(--hwr-ink);text-decoration:none!important}
+body.home-page main .editorial-case{grid-template-columns:minmax(0,1fr);color:var(--hwr-ink);text-decoration:none!important}
 body.home-page main .editorial-index,body.home-page main .editorial-meta{font:600 12px/1.5 var(--hwr-sans);color:#2a6398;letter-spacing:.035em}
 body.home-page main .editorial-index{padding-top:5px}
 body.home-page main .editorial-case h3,body.home-page main .editorial-row h3{font:600 21px/1.35 var(--hwr-sans)!important;color:var(--hwr-ink);margin:0 0 8px!important}
 body.home-page main .editorial-case h3{margin-top:7px!important}
 body.home-page main :is(.editorial-row,.editorial-case) p{font-size:16px;line-height:1.6;color:var(--hwr-editorial-text);margin:0}
 body.home-page main .editorial-case:hover h3{text-decoration:underline;text-underline-offset:4px}
-body.home-page main .editorial-arrow{font-size:20px;color:#2a6398;justify-self:end}
 body.home-page main .editorial-row a{display:inline-block;margin-top:12px;font-size:14px}
 body.home-page main .editorial-list-end{padding-top:24px}
 body.home-page main :is(.editorial-list-end,.editorial-heading,.editorial-row) a{color:#245f92;text-decoration:underline;text-underline-offset:4px;font-weight:600}
