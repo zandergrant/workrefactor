@@ -17,7 +17,7 @@
     document.getElementById('resource-finder-copy').textContent = match[1];
     var link = document.getElementById('resource-finder-link');
     link.setAttribute('href', typeof match[2] === 'number' ? '#resource-' + match[2] : match[2]);
-    link.textContent = match[3] + (typeof match[2] === 'number' ? ' ↓' : ' →');
+    link.textContent = match[3];
   }
   if (problem) { problem.addEventListener('change', selectResource); selectResource(); }
 
