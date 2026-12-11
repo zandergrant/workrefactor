@@ -77,9 +77,9 @@
   <div class="container philosophy-grid">
     <div><p class="eyebrow">Quick answer</p><h2>What does AI for operations mean?</h2></div>
     <div class="philosophy-copy">
-  <p>When I talk about AI for operations, I mean giving it a defined piece of work inside a process that already has an owner. That might involve reading an incoming request and suggesting where it should go, extracting details from a document, preparing a first draft, or helping an employee find the right information, with the surrounding system responsible for what happens to the result.</p>
-  <p>The distinction matters because producing a plausible answer is only part of doing the job well. A usable workflow also needs to know which information the model is permitted to see, what a satisfactory result looks like, how errors will be caught, and when a person should make the decision. Those questions become much easier to answer when the task is small enough to describe clearly.</p>
-  <p>I would start with an everyday problem that consumes more attention than it should, then compare a limited pilot with the way the team handles the work today. The examples in this guide focus on language and document tasks in service businesses, where the potential benefit is often real but depends on how much reviewing, correcting, and recovering from mistakes still remains.</p>
+  <p>In operations, AI is most useful when it has a defined task within a process that already has an owner. That might involve reading an incoming request and suggesting where it should go, extracting details from a document, preparing a first draft, or helping an employee find the right information, with the surrounding system responsible for what happens to the result.</p>
+  <p>A plausible answer isn't enough for a workflow that people need to rely on. A usable workflow also needs to know which information the model is permitted to see, what a satisfactory result looks like, how errors will be caught, and when a person should make the decision. Those questions become much easier to answer when the task is small enough to describe clearly.</p>
+  <p>We usually start with a recurring task and compare a limited pilot with the way the team handles it today. The examples in this guide focus on language and document tasks in service businesses, where the potential benefit is often real but depends on how much reviewing, correcting, and recovering from mistakes still remains.</p>
 </div>
   </div>
 </section>
@@ -91,7 +91,7 @@
 <a class="service-row" href="#evaluation"><span class="service-number">06</span><h3>Test with real examples and check the mistakes that matter.</h3><p>05 · Test the completed work</p></a>
 <a class="service-row" href="#boundaries"><span class="service-number">07</span><h3>Keep access and consequential actions under application control.</h3><p>06 · Protect the workflow</p></a>
 <a class="service-row" href="#economics"><span class="service-number">08</span><h3>Count review, recovery, and ongoing ownership.</h3><p>07 · Check the economics</p></a>
-<a class="service-row" href="#implementation"><span class="service-number">09</span><h3>Start narrow, then expand on evidence.</h3><p>08 · Implement carefully</p></a></nav></div></section>
+<a class="service-row" href="#implementation"><span class="service-number">09</span><h3>How to introduce AI into a workflow</h3><p>08 · Implement carefully</p></a></nav></div></section>
 <section class="section philosophy-section" id="uses">
   <div class="container philosophy-grid">
     <div><p class="eyebrow">01 · Match the job</p><h2>Six uses of AI in business workflows</h2></div>
@@ -115,8 +115,8 @@
     <div><p class="eyebrow">02 · Select a candidate</p><h2>Choose work that is repeatable, reviewable, and worth improving.</h2></div>
     <div class="philosophy-copy">
   <p>The best first use of AI is usually a task that happens often enough to matter, has a fairly clear definition of an acceptable result, and can be checked by someone who understands the work. Consider a team that spends part of each morning sorting customer requests: if employees can explain the categories, recognize a misroute, and return an uncertain case to a person, there may be a useful pilot in helping with that initial classification.</p>
-  <p>I would resist starting with the most ambitious use case, especially when it involves changing customer records or making decisions that are difficult to reverse. A task requiring exact arithmetic, a fixed threshold, or a lookup in an existing database will often be handled more reliably by ordinary software, while varied language and messy documents are better candidates for testing a model's ability to interpret information.</p>
-  <p>Before investing in a pilot, I would want to know that the source material is trustworthy, that someone will own the workflow after launch, and that reviewing a mistake will not cost more than doing the original task. Those practical constraints are part of the design, and they often determine whether a promising demonstration becomes a useful operating tool.</p>
+  <p>Avoid starting with a task that involves changing customer records or making decisions that are difficult to reverse. A task requiring exact arithmetic, a fixed threshold, or a lookup in an existing database will often be handled more reliably by ordinary software, while varied language and messy documents are better candidates for testing a model's ability to interpret information.</p>
+  <p>Before investing in a pilot, I would want to know that the source material is trustworthy, that someone will own the workflow after launch, and that reviewing a mistake will not cost more than doing the original task. If the team cannot meet those conditions, it may be cheaper and more reliable to keep the existing process.</p>
 </div>
   </div>
 </section>
@@ -126,7 +126,7 @@
     <div class="philosophy-copy">
   <p>Designing a useful AI workflow starts with the application that receives the case: it needs to validate the information, enforce access rules and prepare only the material required for the task. That gives the model clear operating boundaries rather than leaving it to infer them from a prompt.</p>
   <p>Once a result comes back, the system should check its structure and any rules that can be verified directly, such as permitted categories, required fields, matching identifiers, and cited source text. A person can then review uncertain cases or consequential decisions, while routine, well-tested outcomes may eventually take a more automated path if the evidence supports it. I would also keep a record of what was proposed, what was accepted, and why a case was set aside, because those details make later evaluation possible.</p>
-  <p>Models can return malformed output, rely on stale material, or sound confident when information is missing, so a prompt that tells them to be careful is not a substitute for access controls and validation. A small exception queue with a named owner, a realistic response expectation, and a manual fallback is often what turns an interesting AI feature into a dependable part of a team's work.</p>
+  <p>Models can return malformed output, rely on stale material, or sound confident when information is missing, so a prompt that tells them to be careful is not a substitute for access controls and validation. Give failed or uncertain cases a queue with a named owner, an agreed response time and a manual fallback.</p>
 </div>
   </div>
 </section>
@@ -145,7 +145,7 @@
 <li><strong>Next action:</strong> Approved routing updates the existing request record. A stable request ID prevents duplicate work.</li>
 </ul>
 <h3>Example output contract</h3>
-<p>This example describes a possible result format, the application still needs to validate it and apply its own routing policy.</p>
+<p>This is an example of the result format. The application still needs to validate each response and apply its routing policy.</p>
 <pre><code>{
   "category": "client_change",
   "summary": "The client requests a later workshop date.",
@@ -186,7 +186,7 @@ Do not approve the request or take an external action.</code></pre>
 
 <section class="section philosophy-section" id="operating-note">
   <div class="container philosophy-grid">
-    <div><p class="eyebrow">An evaluation worth running</p><h2>Count completed work, not output from the model.</h2></div>
+    <div><p class="eyebrow">An evaluation worth running</p><h2>Measure the work the team accepts</h2></div>
     <div class="philosophy-copy">
   <p>Working on self-service and support productivity has made me wary of celebrating an AI system simply because it produces a large number of answers. If employees spend their afternoons checking, rewriting, and correcting those answers, the volume may look impressive while the actual operation has become more difficult, and the people who were meant to benefit have gained another task.</p>
   <p>A more useful experiment would be to take a sample of real, appropriately de-identified customer requests and ask an experienced employee to identify the right destination for each one, then compare those decisions with the model's recommendations. I would deliberately include messages that are hard to categorize, requests missing essential details, and situations that need immediate human attention, because they show whether the model can recognize its limits as well as its capabilities.</p>
@@ -201,7 +201,7 @@ Do not approve the request or take an external action.</code></pre>
     <div class="philosophy-copy">
   <p>An AI workflow needs to be tested against the kind of work that actually arrives, including the awkward cases that are easy to leave out of a demonstration. I would start with examples the business is permitted to use, remove unnecessary sensitive information, and include missing fields, poorly formatted messages, ambiguous requests, and known exceptions alongside the straightforward cases.</p>
   <p>A knowledgeable employee should help define what counts as an acceptable answer, because correctness looks different depending on the task. Classification means getting a request to the right destination, especially when a rare mistake would be expensive; extraction may require an exact date or identifier, while drafting requires factual accuracy and a result that needs little additional editing. For internal knowledge answers, the test also needs to establish whether the underlying sources actually support what the model says.</p>
-  <p>I would compare those outcomes with the current process and a simpler alternative, initially allowing the model to make suggestions without taking consequential actions. When the prompt, source material, or model changes, rerun the relevant cases rather than assuming previous results still apply, then continue sampling accepted work after launch so that new kinds of mistakes become visible. This is the iterative part of AI implementation that matters much more than a polished first demo.</p>
+  <p>I would compare those outcomes with the current process and a simpler alternative, initially allowing the model to make suggestions without taking consequential actions. When the prompt, source material, or model changes, rerun the relevant cases rather than assuming previous results still apply, then continue sampling accepted work after launch so that new kinds of mistakes become visible. </p>
 </div>
   </div>
 </section>
@@ -220,7 +220,7 @@ Do not approve the request or take an external action.</code></pre>
   <div class="container philosophy-grid">
     <div><p class="eyebrow">07 · Check the economics</p><h2>Count review, recovery, and ongoing ownership.</h2></div>
     <div class="philosophy-copy">
-  <p>The economics of an AI workflow depend on the time it takes to finish work that somebody can accept, including the time spent preparing inputs, reviewing the output, correcting errors, and handling exceptions. A system that drafts more material may appear productive while quietly moving the effort into a review queue, which is why I would measure the full process rather than the number of responses generated.</p>
+  <p>To estimate the cost of an AI workflow, include the time spent preparing inputs, reviewing results, correcting errors and handling exceptions. Measure the full process so that additional review time doesn't get mistaken for a productivity gain.</p>
   <p>Consider an illustrative team handling 500 requests per month, each taking six minutes today, or about fifty hours of work. If an assisted version takes an average of two and a half minutes per case after review and correction, handling those requests would take roughly twenty-one hours, and subtracting another four hours of monitoring and maintenance leaves about twenty-five hours of capacity released. At an assumed loaded labor cost of $50 per hour, that capacity is worth approximately $1,260 per month, although it is only a cash saving if spending actually decreases.</p>
   <p>If recurring model and software costs are $300 a month, that leaves an illustrative monthly benefit of about $960 before the implementation cost, and a $4,000 build would have a simple payback of a little over four months under those assumptions. These are hypothetical numbers rather than a forecast, so I would replace them with observed pilot results and ask how the released capacity will be used, whether the team can handle more volume, improve response quality, avoid a future hire, or genuinely reduce operating costs.</p>
 </div>
@@ -228,7 +228,7 @@ Do not approve the request or take an external action.</code></pre>
 </section>
 <section class="section philosophy-section" id="implementation">
   <div class="container philosophy-grid">
-    <div><p class="eyebrow">08 · Implement carefully</p><h2>Start narrow, then expand on evidence.</h2></div>
+    <div><p class="eyebrow">08 · Implement carefully</p><h2>How to introduce AI into a workflow</h2></div>
     <div class="philosophy-copy">
 <ol>
 <li><strong>Define the bottleneck.</strong> Name one recurring problem and record its current volume, effort, delay, and quality.</li>
@@ -273,11 +273,11 @@ Do not approve the request or take an external action.</code></pre>
     </div>
   </div>
 </section>
-<section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Keep learning</p></div><div><h2>Where workflow design and tooling fit together.</h2></div></div><div class="service-list"><a class="service-row" href="../business-systems/"><span class="service-number">Related</span><h3>Business Systems</h3><p>Learn how recurring work should be structured, documented, owned, measured, and improved as a business grows.</p></a>
+<section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Keep learning</p></div><div><h2>Related guides</h2></div></div><div class="service-list"><a class="service-row" href="../business-systems/"><span class="service-number">Related</span><h3>Business Systems</h3><p>Learn how recurring work should be structured, documented, owned, measured, and improved as a business grows.</p></a>
 <a class="service-row" href="../internal-tools/"><span class="service-number">Related</span><h3>Internal Tools</h3><p>Learn when a spreadsheet is enough, when systems should be connected, and when a focused internal application makes sense.</p></a></div></div></section>
 
 <section class="section seo-resource-bridge" aria-label="Related practical tools"><div class="container"><div class="seo-bridge-intro"><p class="eyebrow">Useful next step</p><h2>Start with a small, reviewable task</h2><p>Before assigning an operational decision to AI, define the inputs, acceptance checks, escalation path and measurement plan.</p></div><div class="seo-bridge-links"><a class="seo-bridge-card" href="/resources/guides/busywork-audit/"><strong>Identify a workflow worth testing</strong><span>Estimate recurring effort and find the manual work that is actually causing friction.</span></a><a class="seo-bridge-card" href="/resources/guides/automations/"><strong>Browse practical automation examples</strong><span>Compare ordinary rules-based automations with tasks that might justify an AI-assisted pilot.</span></a></div><p class="seo-bridge-service">If you have a recurring task where AI might help, we can test it against real examples and work out how it should fit into the wider workflow through our <a href="/workflow-automation-consulting/">workflow automation consulting</a>.</p></div></section>
-<section class="final-cta"><div class="final-cta-glow" aria-hidden="true"></div><div class="container final-cta-grid"><div><p class="eyebrow">Implementation support</p><h2>Find one useful job for AI inside the workflow.</h2></div><div class="final-cta-copy"><p>Bring one recurring task and a few representative examples of the work. We'll assess whether AI helps, define how results should be checked, and test the smallest useful workflow.</p><a class="button button-primary" href="../contact/">Get implementation help</a></div></div></section>
+<section class="final-cta"><div class="final-cta-glow" aria-hidden="true"></div><div class="container final-cta-grid"><div><p class="eyebrow">Implementation support</p><h2>AI implementation support</h2></div><div class="final-cta-copy"><p>Bring one recurring task and a few representative examples of the work. We'll assess whether AI helps, define how results should be checked, and test the smallest useful workflow.</p><a class="button button-primary" href="../contact/">Get implementation help</a></div></div></section>
   </main>
 
   <footer class="site-footer">
