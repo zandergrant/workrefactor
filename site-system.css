@@ -707,3 +707,27 @@ body main :is(.resource-hub-card,.atlas-card,.rl-card,.seo-bridge-card):hover{tr
  body.home-page main :is(.editorial-row,.editorial-case){padding-block:20px}
 }
 @media print{body.home-page main .editorial-hero{background:#fff!important;color:#172e45!important}}
+
+
+/* Keep the editorial rhythm on the main entry pages without stacking legacy hero spacing. */
+body.home-page main .editorial-hero,
+body.resources-page main > .resources-hero,
+body.guide-page main > .hero,
+body.consult-page main > .consult-hero {
+  padding-block:calc(var(--hwr-header-height) + clamp(36px,5vw,72px)) clamp(40px,5.5vw,80px)!important;
+}
+body.resources-page main > .resources-hero > .hero-inner,
+body.guide-page main > .hero > .hero-inner {
+  min-height:0;
+  padding-block:0;
+}
+@media(min-width:901px){
+  body.home-page main .editorial-hero h1{max-width:16ch}
+}
+@media(max-width:900px){
+  body.consult-page main > .consult-hero .consult-hero-grid{gap:24px}
+  body.consult-page main > .consult-hero .consult-side{padding:18px 22px}
+  body.consult-page main > .consult-hero .consult-side p{padding-block:10px}
+  body.consult-page main > .consult-hero .consult-side-bottom{padding-top:12px}
+}
+
