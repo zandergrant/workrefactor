@@ -1,0 +1,83 @@
+name: Production cookie consent browser audit
+on:
+  push:
+    branches: ['qa/production-cookie-consent-20261214']
+    paths: ['.github/workflows/production-cookie-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify live domains and consent without sending analytics
+        shell: bash
+        run: |
+          cat > audit.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const sites=[
+            {name:'Stoic State',url:'https://www.stoicstateuniversity.com/',next:'/courses',regional:true},
+            {name:'tadaProof',url:'https://www.tadaproof.com/',next:'/pricing'},
+            {name:'How Work Runs',url:'https://howworkruns.com/',next:'/resources/'},
+            {name:'CertCred',url:'https://www.certcred.com/',next:'/privacy',essential:true},
+            {name:'Blog Vercel project',url:'https://blog-sable-two-13.vercel.app/',essential:true},
+            {name:'Glass Garden Vercel project',url:'https://the-glass-garden-pi.vercel.app/',essential:true}
+          ];
+          const profiles=[{name:'desktop',viewport:{width:1440,height:900}},{name:'mobile',viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1}];
+          const tracker=u=>/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|\/[^?#]*insights\/(script\.js|view|event)(?:[?#]|$)|\/analytics\/page-view\.html/i.test(u);
+          const wait=p=>p.waitForTimeout(900);
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+            let failed=0;
+            for(const site of sites)for(const profile of profiles){
+              const result={site:site.name,profile:profile.name};
+              let ctx;
+              try{
+                const {name,...opts}=profile;
+                ctx=await browser.newContext(opts);
+                let seen=[];
+                await ctx.route('**/*',async r=>{
+                  const u=r.request().url();
+                  if(tracker(u)){seen.push(u);if(!u.includes('/analytics/page-view.html'))return r.fulfill({status:200,contentType:'application/javascript',body:''});}
+                  return r.continue();
+                });
+                const p=await ctx.newPage();
+                const open=async u=>{const r=await p.goto(u,{waitUntil:'domcontentloaded',timeout:20000});await wait(p);return r.status();};
+                const deny=p.getByRole('button',{name:'Essential only',exact:true}).first();
+                const accept=p.getByRole('button',{name:'Accept all',exact:true}).first();
+                const settings=p.getByRole('button',{name:'Cookie Settings',exact:true}).first();
+                const nav=()=>new URL(site.next||'/',site.url).href;
+                result.http=await open(site.url);result.url=p.url();result.initialRequests=seen.length;
+                result.banner=await deny.isVisible()&&await accept.isVisible();
+                if(result.http>=400)throw Error('HTTP '+result.http);
+                if(site.essential){result.noOptionalRequests=seen.length===0;result.pass=result.noOptionalRequests&&!result.banner;if(!result.pass)failed++;console.log(JSON.stringify(result));continue;}
+                if(!result.banner)throw Error('Standard buttons not visible');
+                result.viewport=await p.evaluate(()=>({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));
+                result.buttonsFit=await Promise.all([deny,accept].map(async b=>{const x=await b.boundingBox();return !!x&&x.x>=0&&x.x+x.width<=profile.viewport.width+2&&x.y>=0&&x.y+x.height<=profile.viewport.height+2;})).then(a=>a.every(Boolean));
+                await deny.click();await wait(p);seen=[];await open(nav());
+                result.essentialBlocks=seen.length===0;result.choicePersists=!(await deny.isVisible());result.cookiesAfterDeny=(await ctx.cookies()).filter(c=>/^_ga(?:_|$)/.test(c.name)).length;
+                await settings.click();await accept.click();await wait(p);
+                result.acceptLoads=seen.length>0;seen=[];await open(site.url);result.acceptPersists=seen.length>0&&!(await deny.isVisible());
+                await settings.click();await deny.click();await wait(p);seen=[];await open(nav());
+                result.withdrawalBlocks=seen.length===0;result.withdrawalPersists=!(await deny.isVisible());
+                await ctx.close();ctx=await browser.newContext({...opts,extraHTTPHeaders:{'Sec-GPC':'1'}});
+                await ctx.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true,configurable:true}));
+                let gpcSeen=0;await ctx.route('**/*',async r=>{const u=r.request().url();if(tracker(u)){gpcSeen++;return r.fulfill({status:200,body:''});}return r.continue();});
+                const gp=await ctx.newPage();await gp.goto(site.url,{waitUntil:'domcontentloaded',timeout:20000});await wait(gp);
+                const gs=gp.getByRole('button',{name:'Cookie Settings',exact:true}).first();if(await gs.isVisible())await gs.click();
+                const ga=gp.getByRole('button',{name:'Accept all',exact:true}).first();
+                result.gpcBlocks=gpcSeen===0&&(!(await ga.isVisible())||await ga.isDisabled());
+                result.pass=result.buttonsFit&&result.essentialBlocks&&result.choicePersists&&result.cookiesAfterDeny===0&&result.acceptLoads&&result.acceptPersists&&result.withdrawalBlocks&&result.withdrawalPersists&&result.gpcBlocks&&(site.regional||result.initialRequests===0);
+                if(!result.pass)failed++;
+              }catch(e){result.error=String(e);result.pass=false;failed++;}
+              finally{if(ctx)await ctx.close().catch(()=>{});}
+              console.log(JSON.stringify(result));
+            }
+            await browser.close();console.log('FAILED='+failed);process.exitCode=failed?1:0;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node audit.cjs
