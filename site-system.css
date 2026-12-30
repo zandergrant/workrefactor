@@ -834,3 +834,20 @@ body:is(.guide-page,.resources-page,.contact-page,.atlas-page,.hwr-detail-page) 
  .site-header .brand-name {font-size:25px!important}
 }
 @media(prefers-reduced-motion:reduce){body main *{scroll-behavior:auto!important}}
+
+
+/* Editorial action colors: override the older high-specificity blue component rules. */
+body:is(.home-page,.contact-page,.resources-page,.guide-page,.consult-page,.atlas-page,.rl-body,.privacy-page,.hwr-detail-page) :is(
+ .button.button-primary,.desktop-nav .nav-cta,.mobile-menu-panel .mobile-menu-cta,
+ .atlas-main-link,.atlas-spotlight-cta,
+ .rl-button:not(.rl-button-secondary):not(.rl-button-outline),.rl-action:not(.secondary)
+) {
+ background:#292b2a!important;border-color:#292b2a!important;color:#fff!important;
+}
+body:is(.home-page,.contact-page,.resources-page,.guide-page,.consult-page,.atlas-page,.rl-body,.privacy-page,.hwr-detail-page) :is(
+ .button.button-primary,.desktop-nav .nav-cta,.mobile-menu-panel .mobile-menu-cta,
+ .atlas-main-link,.atlas-spotlight-cta,
+ .rl-button:not(.rl-button-secondary):not(.rl-button-outline),.rl-action:not(.secondary)
+):is(:hover,:focus-visible) {
+ background:#41514d!important;border-color:#41514d!important;color:#fff!important;
+}
