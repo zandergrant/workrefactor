@@ -851,3 +851,136 @@ body:is(.home-page,.contact-page,.resources-page,.guide-page,.consult-page,.atla
 ):is(:hover,:focus-visible) {
  background:#41514d!important;border-color:#41514d!important;color:#fff!important;
 }
+
+
+/* 2026-12-29: remove legacy dark hero presentation at its source.
+   The previous partial restyle changed text but left the older blue gradient,
+   causing unreadable hero and navigation on mobile. */
+body.home-page main section.home-hero.editorial-hero,
+body.home-page main section.home-hero,
+body.home-page main section.hero,
+body.contact-page main section.contact-hero,
+body.resources-page main section.resources-hero,
+body.hwr-detail-page main section.hwr-detail-hero,
+body.guide-page main section.hero,
+body.consult-page main section.consult-hero,
+body.atlas-page main section.atlas-hero {
+  background: #faf7f1 !important;
+  background-color: #faf7f1 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #292b2a !important;
+}
+body.home-page main section.home-hero::before {
+  content: none !important;
+  display: none !important;
+}
+body.home-page main section.home-hero .editorial-hero-inner,
+body.home-page main section.home-hero .editorial-hero-inner *,
+body.home-page main section.home-hero .editorial-kicker,
+body.home-page main section.home-hero .editorial-intro,
+body.home-page main section.home-hero h1,
+body.home-page main section.home-hero h1 em {
+  color: #292b2a !important;
+  text-shadow: none !important;
+}
+body.home-page main section.home-hero h1 em {
+  color: #70675e !important;
+  font-style: italic !important;
+}
+body.home-page main section.home-hero .editorial-intro {
+  color: #454d49 !important;
+  max-width: 560px !important;
+}
+body.home-page main section.home-hero .editorial-kicker {
+  display: inline-block !important;
+  width: fit-content !important;
+  padding: 8px 18px !important;
+  background: #eee4d6 !important;
+  border-radius: 999px !important;
+  color: #38423e !important;
+  letter-spacing: .035em !important;
+}
+/* Keep navigation legible over ivory on scroll, at the top and with menu open. */
+body .site-header,
+body.home-page .site-header,
+body.contact-page .site-header,
+body.home-page.scroll-header-enabled .site-header,
+body.contact-page.scroll-header-enabled .site-header,
+body.home-page.scroll-header-enabled .site-header.is-scrolled,
+body.contact-page.scroll-header-enabled .site-header.is-scrolled {
+  background: rgba(250,247,241,.98) !important;
+  border-bottom: 1px solid #e5d9c9 !important;
+  color: #292b2a !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+body .site-header :is(.brand,.brand-name,.brand-name-how,.brand-name-mid,.brand-name-runs,.desktop-nav a,.mobile-menu summary),
+body.home-page .site-header :is(.brand,.brand-name,.brand-name-how,.brand-name-mid,.brand-name-runs,.desktop-nav a,.mobile-menu summary) {
+  color: #292b2a !important;
+  text-shadow: none !important;
+}
+body .site-header .mobile-menu summary {
+  background: #faf7f1 !important;
+  border-color: #b9ada1 !important;
+}
+body .site-header .mobile-menu-panel {
+  background: #faf7f1 !important;
+  border-color: #e5d9c9 !important;
+}
+body .site-header .mobile-menu-panel a:not(.mobile-menu-cta) {
+  color: #292b2a !important;
+}
+body.home-page main section.home-hero .editorial-actions .button.button-primary {
+  background: #292b2a !important;
+  border-color: #292b2a !important;
+  color: #fff !important;
+}
+body.home-page main section.home-hero .editorial-actions .editorial-hero-link {
+  color: #292b2a !important;
+}
+/* Put art behind rather than on top of copy. */
+body.home-page main section.home-hero::after {
+  background-image: url("/assets/industrial-factory.svg") !important;
+  z-index: 0 !important;
+  opacity: .92 !important;
+  width: 56% !important;
+}
+body.home-page main section.home-hero .editorial-hero-inner {
+  position: relative !important;
+  z-index: 2 !important;
+}
+/* Neutral paper transitions rather than leftover blue sections. */
+body.home-page main #guides,
+body.home-page main .editorial-tint,
+body.resources-page main .resources-hub {
+  background: #f3ede4 !important;
+}
+body.home-page main .services-section,
+body.home-page main .method-section,
+body.home-page main .editorial-close {
+  background: #faf7f1 !important;
+}
+@media (max-width: 850px) {
+  body.home-page main section.home-hero.editorial-hero {
+    min-height: 670px !important;
+    padding: 64px 0 240px !important;
+  }
+  body.home-page main section.home-hero::after {
+    inset: auto 0 0 auto !important;
+    height: 270px !important;
+    width: 100% !important;
+    background-size: contain !important;
+    background-position: center bottom !important;
+    opacity: .85 !important;
+    -webkit-mask-image: linear-gradient(to bottom,transparent,#000 30%) !important;
+    mask-image: linear-gradient(to bottom,transparent,#000 30%) !important;
+  }
+  body.home-page main section.home-hero h1 {
+    font-size: clamp(51px,10vw,76px) !important;
+    line-height: 1.02 !important;
+  }
+  body.home-page main section.home-hero .editorial-intro {
+    font-size: 16px !important;
+  }
+}
