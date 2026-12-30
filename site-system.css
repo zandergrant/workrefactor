@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap");
 /* How Work Runs: shared type, controls and reading rhythm. Loaded last. */
 :root{
  --hwr-blue:#2e77b7;--hwr-blue-hover:#245f92;--hwr-ink:#172e45;
@@ -983,4 +984,27 @@ body.home-page main .editorial-close {
   body.home-page main section.home-hero .editorial-intro {
     font-size: 16px !important;
   }
+}
+
+/* Legible editorial serif, replacing the narrow condensed-looking Instrument Serif. */
+:root {--hwr-display:"Libre Caslon Display",Georgia,serif;}
+body main h1,body main h2,body main h3,
+body .site-header .brand-name,body .site-footer .brand-name {
+ font-family:"Libre Caslon Display",Georgia,serif!important;
+}
+body main h1 em,body main h2 em {
+ font-family:"Libre Caslon Text",Georgia,serif!important;
+ font-weight:400!important;
+ font-style:italic!important;
+ letter-spacing:-.045em!important;
+}
+body.home-page main section.home-hero h1 {
+ letter-spacing:-.035em!important;
+ line-height:1.12!important;
+}
+@media(max-width:850px){
+ body.home-page main section.home-hero h1 {
+  font-size:clamp(47px,10vw,72px)!important;
+  line-height:1.13!important;
+ }
 }
