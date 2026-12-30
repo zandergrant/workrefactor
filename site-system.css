@@ -794,13 +794,13 @@ body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.at
 body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.atlas-hero,.consult-hero,.hero)::after{
  content:"";display:block;position:absolute;inset:auto -2% 0 auto;
  width:min(48%,690px);height:95%;z-index:0;pointer-events:none;
- background:url("/assets/industrial-factory.svg") right bottom/contain no-repeat;opacity:.75;
+ background:url("/assets/industrial-factory.webp") right bottom/contain no-repeat;opacity:.75;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);
  mask-image:linear-gradient(90deg,transparent,#000 24%);
 }
-body.resources-page main .resources-hero::after,body.atlas-page main .atlas-hero::after {background-image:url("/assets/industrial-plans.svg")}
-body.guide-page main .hero::after,body.rl-body main .hero::after {background-image:url("/assets/industrial-gears.svg")}
-body.contact-page main .contact-hero::after,body.hwr-detail-page main .hwr-detail-hero::after {background-image:url("/assets/industrial-tools.svg")}
+body.resources-page main .resources-hero::after,body.atlas-page main .atlas-hero::after {background-image:url("/assets/industrial-plans.webp")}
+body.guide-page main .hero::after,body.rl-body main .hero::after {background-image:url("/assets/industrial-gears.webp")}
+body.contact-page main .contact-hero::after,body.hwr-detail-page main .hwr-detail-hero::after {background-image:url("/assets/industrial-tools.webp")}
 body main :is(.hero,.contact-hero,.resources-hero,.atlas-hero,.hwr-detail-hero) :is(h1,h2,p) {text-shadow:none!important}
 /* Keep original layout and every piece of existing site copy intact. */
 body.home-page main .editorial-hero {min-height:570px!important;display:flex;align-items:center;padding:90px 0!important}
@@ -814,14 +814,14 @@ body.home-page main .editorial-heading h2 {font-size:clamp(41px,4.6vw,68px)!impo
 body.home-page main .editorial-index {color:#8a7562!important}
 body.home-page main .editorial-row h3,body.home-page main .editorial-case h3 {font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(27px,2.5vw,37px)!important;font-weight:400!important}
 body.home-page main .services-section .editorial-row {position:relative;min-height:145px}
-body.home-page main .services-section .editorial-row:first-child::after {background-image:url("/assets/industrial-plans.svg")}
-body.home-page main .services-section .editorial-row:nth-child(2)::after {background-image:url("/assets/industrial-gears.svg")}
-body.home-page main .services-section .editorial-row:nth-child(3)::after {background-image:url("/assets/industrial-tools.svg")}
+body.home-page main .services-section .editorial-row:first-child::after {background-image:url("/assets/industrial-plans.webp")}
+body.home-page main .services-section .editorial-row:nth-child(2)::after {background-image:url("/assets/industrial-gears.webp")}
+body.home-page main .services-section .editorial-row:nth-child(3)::after {background-image:url("/assets/industrial-tools.webp")}
 body.home-page main .services-section .editorial-row::after {content:"";position:absolute;right:0;top:0;width:125px;height:115px;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:.8;pointer-events:none}
 body.home-page main .services-section .editorial-row > div {padding-right:125px}
-body.home-page main .selected-work-section::before {content:"";display:block;height:200px;background:url("/assets/industrial-factory.svg") right center / auto 240px no-repeat;opacity:.7;pointer-events:none}
-body.home-page main .method-section::before {content:"";float:right;width:26%;height:260px;background:url("/assets/industrial-tools.svg") center/contain no-repeat;opacity:.6}
-body.home-page main .friction-section::before {content:"";float:right;width:23%;height:230px;background:url("/assets/industrial-plans.svg") center/contain no-repeat;opacity:.6}
+body.home-page main .selected-work-section::before {content:"";display:block;height:200px;background:url("/assets/industrial-factory.webp") right center / auto 240px no-repeat;opacity:.7;pointer-events:none}
+body.home-page main .method-section::before {content:"";float:right;width:26%;height:260px;background:url("/assets/industrial-tools.webp") center/contain no-repeat;opacity:.6}
+body.home-page main .friction-section::before {content:"";float:right;width:23%;height:230px;background:url("/assets/industrial-plans.webp") center/contain no-repeat;opacity:.6}
 body:is(.guide-page,.resources-page,.contact-page,.atlas-page,.hwr-detail-page) main :is(.section,.editorial-section,.hwr-detail-section,.atlas-section) {border-color:var(--hwr-border)!important}
 @media(max-width:850px){
  body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.atlas-hero,.consult-hero,.hero)::after {width:100%;height:210px;inset:auto 0 0 auto;opacity:.32;mask-image:linear-gradient(to bottom,transparent,#000 50%)}
@@ -942,7 +942,7 @@ body.home-page main section.home-hero .editorial-actions .editorial-hero-link {
 }
 /* Put art behind rather than on top of copy. */
 body.home-page main section.home-hero::after {
-  background-image: url("/assets/industrial-factory.svg") !important;
+  background-image: url("/assets/industrial-factory.webp") !important;
   z-index: 0 !important;
   opacity: .92 !important;
   width: 56% !important;
