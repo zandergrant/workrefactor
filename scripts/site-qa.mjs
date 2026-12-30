@@ -12,6 +12,20 @@ const paths = [
 ];
 const viewportWidths = [390, 768, 1440];
 const failures = [];
+// Verify painterly raster artwork is installed before testing page appearance.
+const { readFileSync, existsSync } = await import('node:fs');
+for (const name of ['factory','tools','gears','plans','exterior']) {
+  const path = 'assets/industrial-' + name + '.webp';
+  if (!existsSync(path)) {
+    failures.push('Missing painted artwork: ' + path);
+    continue;
+  }
+  const header = readFileSync(path).subarray(0,12);
+  if (header.toString('ascii',0,4) !== 'RIFF' || header.toString('ascii',8,12) !== 'WEBP') {
+    failures.push('Invalid WebP artwork: ' + path);
+  }
+}
+
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 
 function check(condition, message) { if (!condition) failures.push(message); }
