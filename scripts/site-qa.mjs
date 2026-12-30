@@ -12,6 +12,20 @@ const paths = [
 ];
 const viewportWidths = [390, 768, 1440];
 const failures = [];
+// Verify painterly raster artwork is installed before testing page appearance.
+const { readFileSync, existsSync } = await import('node:fs');
+for (const name of ['factory','tools','gears','plans','exterior']) {
+  const path = 'assets/industrial-' + name + '.webp';
+  if (!existsSync(path)) {
+    failures.push('Missing painted artwork: ' + path);
+    continue;
+  }
+  const header = readFileSync(path).subarray(0,12);
+  if (header.toString('ascii',0,4) !== 'RIFF' || header.toString('ascii',8,12) !== 'WEBP') {
+    failures.push('Invalid WebP artwork: ' + path);
+  }
+}
+
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 
 function check(condition, message) { if (!condition) failures.push(message); }
@@ -79,7 +93,7 @@ for (const width of viewportWidths) {
     check(result.css, `${width}px ${path}: shared CSS not loaded`);
     check(result.h1 === 1, `${width}px ${path}: expected one main H1, got ${result.h1}`);
     check(overflow <= 5, `${width}px ${path}: horizontal overflow by ${overflow}px`);
-    if (result.primary) check(result.primary === 'rgb(255, 255, 255)', `${width}px ${path}: banner button not white (${result.primary})`);
+    if (result.primary) check(result.primary === 'rgb(41, 43, 42)', `${width}px ${path}: primary action is not charcoal (${result.primary})`);
 
     if (path === '/') {
       const narrative = await page.evaluate(() => ({
@@ -96,8 +110,8 @@ for (const width of viewportWidths) {
         const h=document.querySelector('.site-header');
         return {atTop:getComputedStyle(h).backgroundColor,scrolled:h.classList.contains('is-scrolled')};
       });
-      check(headerState.atTop === 'rgba(0, 0, 0, 0)' && !headerState.scrolled,
-        `${width}px ${path}: header should be transparent at top (${headerState.atTop})`);
+      check(headerState.atTop === 'rgba(250, 247, 241, 0.98)' && !headerState.scrolled,
+        `${width}px ${path}: header should be ivory at top (${headerState.atTop})`);
       await page.evaluate(()=>window.scrollTo(0,400));
       await page.waitForTimeout(300);
       const scrolled = await page.evaluate(()=>({active:document.querySelector('.site-header').classList.contains('is-scrolled'),color:getComputedStyle(document.querySelector('.site-header')).backgroundColor}));
@@ -129,7 +143,11 @@ for (const width of viewportWidths) {
         const rect=hero.getBoundingClientRect();
         return {height:rect.height,background:getComputedStyle(hero).backgroundImage,grain:getComputedStyle(hero,'::before').backgroundImage,grainOpacity:getComputedStyle(hero,'::before').opacity,align:getComputedStyle(heading).textAlign,headlineWidth:heading.getBoundingClientRect().width};
       });
-      check(visual.background.includes('radial-gradient') && visual.grain.includes('data:image/svg+xml') && Number(visual.grainOpacity)>0 && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: editorial hero composition incorrect`);
+      check(visual.background==='none' && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: expected flat ivory editorial hero rather than old blue gradient`);
+      const colors=await page.evaluate(()=>({hero:getComputedStyle(document.querySelector('.editorial-hero')).backgroundColor,heading:getComputedStyle(document.querySelector('.editorial-hero h1')).color,header:getComputedStyle(document.querySelector('.site-header')).backgroundColor,art:getComputedStyle(document.querySelector('.editorial-hero'),'::after').backgroundImage}));
+      check(colors.hero==='rgb(250, 247, 241)',`${width}px homepage: hero must be ivory (${colors.hero})`);
+      check(colors.heading==='rgb(41, 43, 42)',`${width}px homepage: heading must be charcoal (${colors.heading})`);
+      check(colors.art.includes('industrial-factory.svg'),`${width}px homepage: factory illustration missing`);
       check(visual.height<=850, `${width}px homepage: hero unnecessarily tall`);
     }
 
@@ -145,7 +163,7 @@ for (const width of viewportWidths) {
       check(!!hero && hero.headingVisible, `${width}px ${path}: interior banner or heading missing`);
       if (hero) {
         check(hero.height>180 && (width<768 || hero.height<814), `${width}px ${path}: interior banner height is not content-led (${hero.height})`);
-        check(hero.background==='none', `${width}px ${path}: interior banner should be flat navy`);
+        check(hero.background==='none', `${width}px ${path}: interior banner should have no legacy gradient`);
       }
     }
     if (path === '/') {
@@ -179,7 +197,7 @@ for (const width of viewportWidths) {
         check(contact.action.startsWith('https://formsubmit.co/'), 'Contact form destination incorrect');
         check(contact.redirect === 'https://howworkruns.com/contact/thanks/', 'Contact confirmation redirect incorrect');
         check(contact.labelsOk, 'Some required contact fields are missing labels');
-        check(contact.submitBackground !== 'rgb(255, 255, 255)', 'Contact submit button should be blue on light background');
+        check(contact.submitBackground === 'rgb(41, 43, 42)', 'Contact submit button should be charcoal on ivory background');
         console.log('Contact form: ' + JSON.stringify(contact));
       }
     }
