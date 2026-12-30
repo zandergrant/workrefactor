@@ -743,3 +743,94 @@ body.guide-page main > .hero > .hero-inner {
  body.home-page main .editorial-hero::before{content:""!important;display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.28;filter:none;pointer-events:none;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%20viewBox%3D%220%200%20160%20160%22%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.78%22%20numOctaves%3D%223%22%20seed%3D%2212%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20fill%3D%22white%22%20filter%3D%22url(%23grain)%22%2F%3E%3C%2Fsvg%3E") repeat!important;background-size:160px 160px!important;z-index:0;}
  body.home-page main .editorial-hero-inner{position:relative;z-index:1;}
 }
+
+
+/* ==========================================================
+   HWR 2027 visual system: impressionist industrial editorial.
+   Shared across existing page templates; content and routes remain unchanged.
+   ========================================================== */
+:root {
+  --hwr-blue:#5e7778; --hwr-blue-hover:#415f60;
+  --hwr-ink:#292b2a; --hwr-muted:#535956;
+  --hwr-border:#dfd3c1; --hwr-paper:#faf7f1;
+  --hwr-paper-alt:#f3ede4; --hwr-sand:#e8dac6;
+}
+body {background:var(--hwr-paper)!important;color:var(--hwr-ink)!important;font-family:"DM Sans",Arial,sans-serif!important}
+body main {background:var(--hwr-paper);color:var(--hwr-ink)}
+body main h1,body main h2,body main h3 {color:var(--hwr-ink)!important}
+body main h1,body main h2 {font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.025em!important}
+body main h3 {font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+body main h1 {font-size:clamp(56px,6vw,90px)!important;line-height:1.01!important}
+body main h2 {font-size:clamp(37px,4.2vw,65px)!important;line-height:1.08!important}
+body main h3 {font-size:clamp(26px,2.6vw,38px)!important;line-height:1.15!important}
+body main p {color:#444844}
+body main em {color:#5c5854}
+.site-header,.scroll-header-enabled .site-header,.site-header.is-scrolled {background:rgba(250,247,241,.98)!important;border-bottom:1px solid #e6dbcc!important;box-shadow:none!important;backdrop-filter:blur(12px)}
+.site-header .brand-name,.site-header .brand-name span,.site-header .desktop-nav a,.site-header .mobile-menu summary {color:var(--hwr-ink)!important}
+.site-header .brand-name {font-family:"Instrument Serif",Georgia,serif!important;font-size:29px!important;font-weight:400!important;letter-spacing:-.02em!important}
+.site-header .brand-name-mid {font-weight:400!important;color:inherit!important}
+.site-header .desktop-nav .nav-cta,.site-header .mobile-menu .mobile-menu-cta,body main .button.button-primary {background:var(--hwr-ink)!important;color:#fff!important;border-color:var(--hwr-ink)!important;border-radius:7px!important;box-shadow:none!important}
+.site-header .desktop-nav .nav-cta:hover,body main .button.button-primary:hover {background:#485651!important;border-color:#485651!important}
+.site-header .mobile-menu-panel {background:var(--hwr-paper)!important;color:var(--hwr-ink)!important}
+.site-header .mobile-menu-panel a {color:var(--hwr-ink)!important}
+.site-header .mobile-menu-panel .mobile-menu-cta {color:white!important}
+body main :is(.editorial-kicker,.eyebrow,.atlas-eyebrow,.rl-eyebrow,.rl-kicker) {color:#5f7774!important;letter-spacing:.12em!important}
+body main :is(.editorial-tint,.section-soft,.philosophy-section,.atlas-section-soft) {background:var(--hwr-paper-alt)!important}
+body main :is(.card,.resource-hub-card,.friction-card,.atlas-card,.rl-card,.editorial-row,.editorial-case) {border-color:#ded3c3!important;box-shadow:none!important}
+body main :is(input,textarea,select) {border-color:#cbbbA7;background:#fffefb;color:var(--hwr-ink)}
+body main :is(input,textarea,select):focus-visible {outline:2px solid #65807c;outline-offset:2px}
+body main :is(a,button,summary):focus-visible {outline:2px solid #65807c;outline-offset:3px}
+.site-footer {background:#f4eee6!important;color:var(--hwr-ink)!important;border-top:1px solid #dfd2c2!important}
+.site-footer .brand-name,.site-footer .brand-name span,.site-footer p,.site-footer a,.site-footer .footer-heading,.site-footer .footer-description,.site-footer .footer-founder,.site-footer .footer-bottom,.site-footer .footer-bottom span {color:var(--hwr-ink)!important}
+.site-footer .footer-brand .brand-name {font-family:"Instrument Serif",Georgia,serif!important;font-size:27px!important}
+.site-footer .brand-name-mid {font-weight:400!important}
+.site-footer .hdot {color:var(--hwr-ink)!important}
+.site-footer .hdot-dot,.site-footer .hdot-echo {fill:#a39582!important}
+.site-footer .footer-bottom {border-color:#ded2c2!important}
+/* Shared hero treatment. Artwork changes by page template rather than duplicating markup or copy. */
+body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.atlas-hero,.consult-hero,.hero) {position:relative;isolation:isolate;background:var(--hwr-paper)!important;color:var(--hwr-ink)!important;overflow:hidden}
+body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.atlas-hero,.consult-hero) :is(.container,h1,p,a) {position:relative;z-index:1}
+body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.atlas-hero,.consult-hero,.hero)::after{
+ content:"";display:block;position:absolute;inset:auto -2% 0 auto;
+ width:min(48%,690px);height:95%;z-index:0;pointer-events:none;
+ background:url("/assets/industrial-factory.svg") right bottom/contain no-repeat;opacity:.75;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);
+ mask-image:linear-gradient(90deg,transparent,#000 24%);
+}
+body.resources-page main .resources-hero::after,body.atlas-page main .atlas-hero::after {background-image:url("/assets/industrial-plans.svg")}
+body.guide-page main .hero::after,body.rl-body main .hero::after {background-image:url("/assets/industrial-gears.svg")}
+body.contact-page main .contact-hero::after,body.hwr-detail-page main .hwr-detail-hero::after {background-image:url("/assets/industrial-tools.svg")}
+body main :is(.hero,.contact-hero,.resources-hero,.atlas-hero,.hwr-detail-hero) :is(h1,h2,p) {text-shadow:none!important}
+/* Keep original layout and every piece of existing site copy intact. */
+body.home-page main .editorial-hero {min-height:570px!important;display:flex;align-items:center;padding:90px 0!important}
+body.home-page main .editorial-hero-inner {width:100%;padding:0!important}
+body.home-page main .editorial-hero h1 {max-width:760px!important;position:relative;font-size:clamp(62px,7.2vw,108px)!important;line-height:.98!important}
+body.home-page main .editorial-hero .editorial-intro {max-width:560px!important;font-size:19px!important;color:#313936!important}
+body.home-page main .editorial-hero::after {width:60%;height:100%;opacity:.7}
+body.home-page main .editorial-actions {position:relative;z-index:2}
+body.home-page main .editorial-section {padding-top:84px;padding-bottom:84px}
+body.home-page main .editorial-heading h2 {font-size:clamp(41px,4.6vw,68px)!important}
+body.home-page main .editorial-index {color:#8a7562!important}
+body.home-page main .editorial-row h3,body.home-page main .editorial-case h3 {font-family:"Instrument Serif",Georgia,serif!important;font-size:clamp(27px,2.5vw,37px)!important;font-weight:400!important}
+body.home-page main .services-section .editorial-row {position:relative;min-height:145px}
+body.home-page main .services-section .editorial-row:first-child::after {background-image:url("/assets/industrial-plans.svg")}
+body.home-page main .services-section .editorial-row:nth-child(2)::after {background-image:url("/assets/industrial-gears.svg")}
+body.home-page main .services-section .editorial-row:nth-child(3)::after {background-image:url("/assets/industrial-tools.svg")}
+body.home-page main .services-section .editorial-row::after {content:"";position:absolute;right:0;top:0;width:125px;height:115px;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:.8;pointer-events:none}
+body.home-page main .services-section .editorial-row > div {padding-right:125px}
+body.home-page main .selected-work-section::before {content:"";display:block;height:200px;background:url("/assets/industrial-factory.svg") right center / auto 240px no-repeat;opacity:.7;pointer-events:none}
+body.home-page main .method-section::before {content:"";float:right;width:26%;height:260px;background:url("/assets/industrial-tools.svg") center/contain no-repeat;opacity:.6}
+body.home-page main .friction-section::before {content:"";float:right;width:23%;height:230px;background:url("/assets/industrial-plans.svg") center/contain no-repeat;opacity:.6}
+body:is(.guide-page,.resources-page,.contact-page,.atlas-page,.hwr-detail-page) main :is(.section,.editorial-section,.hwr-detail-section,.atlas-section) {border-color:var(--hwr-border)!important}
+@media(max-width:850px){
+ body main :is(.editorial-hero,.contact-hero,.resources-hero,.hwr-detail-hero,.atlas-hero,.consult-hero,.hero)::after {width:100%;height:210px;inset:auto 0 0 auto;opacity:.32;mask-image:linear-gradient(to bottom,transparent,#000 50%)}
+ body.home-page main .editorial-hero {padding:72px 0 160px!important;min-height:630px!important}
+ body.home-page main .editorial-hero h1 {font-size:clamp(55px,11vw,78px)!important}
+ body.home-page main .editorial-hero::after {height:275px;opacity:.5}
+ body.home-page main .services-section .editorial-row::after {width:90px;height:90px;opacity:.55}
+ body.home-page main .services-section .editorial-row > div {padding-right:90px}
+ body.home-page main .selected-work-section::before {height:115px;background-size:auto 160px}
+ body.home-page main .method-section::before,body.home-page main .friction-section::before {display:none}
+ .site-header .brand-name {font-size:25px!important}
+}
+@media(prefers-reduced-motion:reduce){body main *{scroll-behavior:auto!important}}
