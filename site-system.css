@@ -819,7 +819,7 @@ body.home-page main .services-section .editorial-row:nth-child(2)::after {backgr
 body.home-page main .services-section .editorial-row:nth-child(3)::after {background-image:url("/assets/industrial-tools.webp")}
 body.home-page main .services-section .editorial-row::after {content:"";position:absolute;right:0;top:0;width:125px;height:115px;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:.8;pointer-events:none}
 body.home-page main .services-section .editorial-row > div {padding-right:125px}
-body.home-page main .selected-work-section::before {content:"";display:block;height:200px;background:url("/assets/industrial-factory.webp") right center / auto 240px no-repeat;opacity:.7;pointer-events:none}
+body.home-page main .selected-work-section::before {content:"";display:block;height:200px;background:url("/assets/industrial-exterior.webp") right center / auto 240px no-repeat;opacity:.7;pointer-events:none}
 body.home-page main .method-section::before {content:"";float:right;width:26%;height:260px;background:url("/assets/industrial-tools.webp") center/contain no-repeat;opacity:.6}
 body.home-page main .friction-section::before {content:"";float:right;width:23%;height:230px;background:url("/assets/industrial-plans.webp") center/contain no-repeat;opacity:.6}
 body:is(.guide-page,.resources-page,.contact-page,.atlas-page,.hwr-detail-page) main :is(.section,.editorial-section,.hwr-detail-section,.atlas-section) {border-color:var(--hwr-border)!important}
