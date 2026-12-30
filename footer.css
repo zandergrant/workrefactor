@@ -2,10 +2,10 @@
 .site-footer {
   box-sizing: border-box;
   padding: 56px 0 28px;
-  background: #050b14;
-  color: #fff;
-  border-top: 1px solid rgba(255,255,255,.08);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #2a3126;
+  color: #f4ecdc;
+  border-top: 1px solid rgba(244,236,220,.12);
+  font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
@@ -48,14 +48,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.site-footer .hdot-dot, .site-footer .hdot-echo { fill: #9ecbff; }
+.site-footer .hdot-dot, .site-footer .hdot-echo { fill: #d7c39a; }
 .site-footer .brand-name {
   display: inline-flex;
   align-items: baseline;
   gap: 0;
   white-space: nowrap;
   color: #fff;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 21px;
   font-weight: 500;
   line-height: 1;
@@ -63,7 +63,7 @@
   text-transform: lowercase;
 }
 .site-footer .brand-name-how, .site-footer .brand-name-runs { font-weight: 500; }
-.site-footer .brand-name-mid { color: #9ecbff; font-weight: 700; }
+.site-footer .brand-name-mid { color: #d7c39a; font-weight: 700; }
 .site-footer p { margin: 0; }
 .site-footer .footer-description {
   max-width: 320px;

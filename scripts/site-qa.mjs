@@ -79,7 +79,7 @@ for (const width of viewportWidths) {
     check(result.css, `${width}px ${path}: shared CSS not loaded`);
     check(result.h1 === 1, `${width}px ${path}: expected one main H1, got ${result.h1}`);
     check(overflow <= 5, `${width}px ${path}: horizontal overflow by ${overflow}px`);
-    if (result.primary) check(result.primary === 'rgb(255, 255, 255)', `${width}px ${path}: banner button not white (${result.primary})`);
+    if (result.primary) check(result.primary === 'rgb(63, 81, 54)', `${width}px ${path}: banner button not sage (${result.primary})`);
 
     if (path === '/') {
       const narrative = await page.evaluate(() => ({
@@ -129,7 +129,7 @@ for (const width of viewportWidths) {
         const rect=hero.getBoundingClientRect();
         return {height:rect.height,background:getComputedStyle(hero).backgroundImage,grain:getComputedStyle(hero,'::before').backgroundImage,grainOpacity:getComputedStyle(hero,'::before').opacity,align:getComputedStyle(heading).textAlign,headlineWidth:heading.getBoundingClientRect().width};
       });
-      check(visual.background.includes('radial-gradient') && visual.grain.includes('data:image/svg+xml') && Number(visual.grainOpacity)>0 && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: editorial hero composition incorrect`);
+      check(visual.background.includes('radial-gradient') && visual.grain.includes('data:image/svg+xml') && Number(visual.grainOpacity)>0 && visual.align==='left' && visual.headlineWidth>200, `${width}px homepage: impressionist hero composition incorrect`);
       check(visual.height<=850, `${width}px homepage: hero unnecessarily tall`);
     }
 
@@ -145,7 +145,7 @@ for (const width of viewportWidths) {
       check(!!hero && hero.headingVisible, `${width}px ${path}: interior banner or heading missing`);
       if (hero) {
         check(hero.height>180 && (width<768 || hero.height<814), `${width}px ${path}: interior banner height is not content-led (${hero.height})`);
-        check(hero.background==='none', `${width}px ${path}: interior banner should be flat navy`);
+        check(hero.background.includes('radial-gradient'), `${width}px ${path}: interior banner should use the shared painterly wash`);
       }
     }
     if (path === '/') {
@@ -179,7 +179,7 @@ for (const width of viewportWidths) {
         check(contact.action.startsWith('https://formsubmit.co/'), 'Contact form destination incorrect');
         check(contact.redirect === 'https://howworkruns.com/contact/thanks/', 'Contact confirmation redirect incorrect');
         check(contact.labelsOk, 'Some required contact fields are missing labels');
-        check(contact.submitBackground !== 'rgb(255, 255, 255)', 'Contact submit button should be blue on light background');
+        check(contact.submitBackground === 'rgb(63, 81, 54)', 'Contact submit button should use the shared sage treatment');
         console.log('Contact form: ' + JSON.stringify(contact));
       }
     }
