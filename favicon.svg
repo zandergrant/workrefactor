@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
-    .hdot-h { fill: none; stroke: #17202b; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
-    .hdot-dot, .hdot-echo { fill: #2f7df6; }
-    @media (prefers-color-scheme: dark) { .hdot-h { stroke: #f5f7fa; } }
+    .hdot-h { fill: none; stroke: #141414; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+    .hdot-dot, .hdot-echo { fill: #1d4f91; }
+    @media (prefers-color-scheme: dark) { .hdot-h { stroke: #f7f8fa; } .hdot-dot, .hdot-echo { fill: #8ec4ea; } }
   </style>
   <path class="hdot-h" d="M4.2 4.5v23M4.2 17.2c0-3.7 2.7-6.2 6.2-6.2s6 2.5 6 6.2v10.3"/>
   <path class="hdot-echo" d="M24.45 22.91A2.75 2.75 0 1 0 24.45 28.29A3.85 3.85 0 0 1 24.45 22.91Z" opacity="0.55"/><path class="hdot-echo" d="M21.35 23.28A2.35 2.35 0 1 0 21.35 27.92A3.45 3.45 0 0 1 21.35 23.28Z" opacity="0.28"/><circle class="hdot-dot" cx="27.2" cy="25.6" r="3.1"/>
